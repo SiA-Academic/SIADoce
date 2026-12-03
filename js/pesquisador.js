@@ -11,6 +11,8 @@
   const cancelar = porId("cancelar");
   const voltar = porId("voltar");
   const api = window.SIADOCE_CONSULTA_OPENALEX;
+  const grafias = window.SIADOCE_NOMES;
+  const nomesDoPrograma = (window.SIADOCE_OPENALEX_OBRAS?.docentes || []).map(docente => docente.nome);
   const simulador = window.SIADOCE_ANALISE_INDIVIDUAL;
   const numero = new Intl.NumberFormat("pt-BR");
   let consulta;
@@ -65,6 +67,41 @@
     proximaPagina = null;
     mais.hidden = true;
     lista.replaceChildren();
+    mostrarSugestoes([]);
+  }
+
+  function mostrarSugestoes(nomes) {
+    porId("sugestoes").hidden = !nomes.length;
+    porId("grafias").replaceChildren(...nomes.map(sugestao => {
+      const botao = texto("button", sugestao);
+      botao.type = "button";
+      botao.className = "button quiet";
+      botao.addEventListener("click", () => {
+        nome.value = sugestao;
+        nome.focus();
+        buscar(1);
+      });
+      return botao;
+    }));
+  }
+
+  async function oferecerGrafias(perfis, opcoes) {
+    const nomes = [...perfis.map(perfil => perfil.nome), ...nomesDoPrograma];
+    if (nomes.some(candidato => grafias.equivalente(termo, candidato))) return;
+    let alternativas = grafias.sugerir(termo, nomes);
+    if (!alternativas.length && (termo.match(/\p{L}{2,}/gu) || []).length >= 2) {
+      if (!perfis.length) status.textContent = "Procurando grafias próximas…";
+      const outrosNomes = await api.nomesParecidos(termo, opcoes);
+      if (opcoes.signal.aborted) return;
+      alternativas = grafias.sugerir(termo, outrosNomes);
+    }
+    mostrarSugestoes(alternativas);
+    if (alternativas.length) {
+      status.textContent = perfis.length ? "Confira as sugestões de grafia ou escolha um perfil."
+        : "Nenhum perfil encontrado com essa grafia. Selecione uma sugestão para buscar novamente.";
+    } else if (!perfis.length) {
+      status.textContent = "Nenhum perfil encontrado. Tente outra grafia do nome.";
+    }
   }
 
   async function analisar(perfil) {
@@ -127,7 +164,17 @@
       proximaPagina = resultado.proximaPagina;
       status.textContent = lista.childElementCount ? "Escolha o perfil para analisar."
         : "Nenhum perfil encontrado. Tente outra grafia do nome.";
-    } catch (erro) { falha(erro, opcoes.signal); }
+      if (pagina === 1) await oferecerGrafias(resultado.perfis, opcoes);
+      else if (resultado.perfis.some(perfil => grafias.equivalente(termo, perfil.nome))) mostrarSugestoes([]);
+    } catch (erro) {
+      if (!opcoes.signal.aborted && pagina === 1 && !lista.childElementCount) {
+        mostrarSugestoes(grafias.sugerir(termo, nomesDoPrograma));
+      }
+      falha(erro, opcoes.signal);
+      if (!opcoes.signal.aborted && pagina === 1 && lista.childElementCount) {
+        status.textContent = "Você já pode escolher um dos perfis abaixo. Sugestões de grafia indisponíveis. " + status.textContent;
+      }
+    }
     finally { concluir(opcoes.signal); }
   }
 

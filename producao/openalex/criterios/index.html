@@ -72,6 +72,9 @@
 <label for="pesquisador-chave">Chave pessoal<input id="pesquisador-chave" type="password" autocomplete="off" spellcheck="false"></label></details>
 </form>
 <p id="pesquisador-status" class="sim-note" role="status" aria-live="polite"></p>
+<div id="pesquisador-sugestoes" role="group" aria-labelledby="pesquisador-sugestoes-titulo" hidden>
+<strong id="pesquisador-sugestoes-titulo">Você quis dizer?</strong>
+<div id="pesquisador-grafias"></div></div>
 <ul id="pesquisador-perfis"></ul>
 <div class="pesquisador-acoes">
 <button type="button" class="button quiet" id="pesquisador-mais" hidden>Mostrar mais perfis</button>
@@ -139,6 +142,7 @@
 <script defer src="../../../dados/openalex/catalogo-pesquisador.js"></script>
 <script defer src="../../../js/classificar-pesquisador.js"></script>
 <script defer src="../../../js/consultar-openalex.js"></script>
+<script defer src="../../../js/sugerir-nomes.js"></script>
 <script defer src="../../../js/pesquisador.js"></script></main>
 <footer class="site-footer footer">
 <div class="shell footer-grid">

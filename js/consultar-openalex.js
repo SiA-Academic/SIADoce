@@ -70,6 +70,74 @@
     return {perfis: dados.results.map(perfil), total, pagina, proximaPagina: temMais ? pagina + 1 : null};
   }
 
+  function variantesDoNome(partes) {
+    const variantes = new Set();
+    const letras = partes.map(palavra => Array.from(palavra));
+    let tamanho = 0;
+    function adicionar(indice, posicao, removidas, ...novas) {
+      const alteradas = letras[indice].slice();
+      alteradas.splice(posicao, removidas, ...novas);
+      const palavra = alteradas.join("");
+      const palavras = partes.slice();
+      palavras[indice] = palavra;
+      const nome = palavras.join(" ");
+      const custo = encodeURIComponent(nome).length + 3;
+      if (variantes.size >= 90 || tamanho + custo > 3000 || variantes.has(nome) || palavra === partes[indice]) return;
+      variantes.add(nome);
+      tamanho += custo;
+    }
+
+    const indices = [...new Set([0, partes.length - 1, ...partes.keys()])].filter(i => letras[i].length >= 3);
+    for (const i of indices) {
+      const p = letras[i];
+      for (let j = 0; j < p.length - 1; j++) adicionar(i, j, 2, p[j+1], p[j]);
+      if (p.length > 3) {
+        for (let j = 0; j < p.length; j++) adicionar(i, j, 1);
+      }
+    }
+    // Intercale as posições dos diferentes termos para contemplar tanto o prenome como o sobrenome.
+    const maior = Math.max(...letras.map(p => p.length));
+    for (let pos = 1; pos < maior && variantes.size < 90; pos++) {
+      for (const i of indices) {
+        const p = letras[i];
+        if (pos >= p.length) continue;
+        for (const vogal of "aeiou") {
+          adicionar(i, pos, 0, vogal);
+          if ("aeiou".includes(p[pos])) adicionar(i, pos, 1, vogal);
+        }
+      }
+    }
+    return variantes;
+  }
+
+  async function nomesParecidos(termo, {chave = "", signal} = {}) {
+    const partes = String(termo || "").normalize("NFC").toLowerCase().match(/[\p{L}\p{M}]+/gu) || [];
+    if (!partes.some(p => Array.from(p).length >= 3)) return [];
+    const variantes = variantesDoNome(partes);
+    const achados = new Set();
+    const token = chave.trim();
+    function registrar(dados) {
+      for (const autor of dados.results) {
+        if (typeof autor.display_name === "string" && autor.display_name.trim()) achados.add(autor.display_name.trim());
+      }
+    }
+    if (variantes.size) {
+      // O filtro OR permite testar grafias completas em um pedido, inclusive quando ambos os termos são comuns.
+      const filtro = "display_name.search:" + [...variantes].join("|");
+      registrar(await consultar("authors", {filter: filtro, select: "display_name", per_page: 100}, token, signal));
+      if ([...achados].some(nome => variantes.has(nome.normalize("NFC").toLowerCase()))) return [...achados];
+    }
+    // O autocompletar aceita um prefixo no último termo e a inicial no início de um nome.
+    const ultimo = Array.from(partes[partes.length - 1]);
+    const prefixo = ultimo.slice(0, Math.max(1, Math.floor(ultimo.length / 2))).join("");
+    const consultas = new Set([[...partes.slice(0, -1), prefixo].join(" ")]);
+    if (partes.length > 1) consultas.add([Array.from(partes[0])[0], ...partes.slice(1)].join(" "));
+    for (const q of consultas) {
+      registrar(await consultar("autocomplete/authors", {q}, token, signal));
+    }
+    return [...achados];
+  }
+
   async function obras(identificador, {chave = "", signal, progresso} = {}) {
     const id = idAutor(identificador);
     if (!id) throw erro("dados", "Selecione um perfil com identificador de autor válido do OpenAlex.");
@@ -107,5 +175,5 @@
     }
   }
 
-  window.SIADOCE_CONSULTA_OPENALEX = Object.freeze({buscar, obras});
+  window.SIADOCE_CONSULTA_OPENALEX = Object.freeze({buscar, nomesParecidos, obras});
 })();
