@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<link href="../assets/sia.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#142d69" name="theme-color"/>
+<meta content="Sistema institucional de apoio ao acompanhamento docente dos programas de pós-graduação da Universidade de São Paulo." name="description"/><title>Produção docente · SIADoce | Sistema de Informações Acadêmicas</title>
+<link href="../css/controle.css" rel="stylesheet"/>
+<link href="../css/producao.css" rel="stylesheet"/>
+<script defer="" src="../dados/dados.js"></script>
+<script defer="" src="../dados/producao.js"></script>
+<script defer="" src="../js/paginas.js"></script></head>
+<body class="site-body" data-pagina="producao"><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell" id="appShell">
+<header class="site-header">
+<div class="institutional-bar">
+<div class="shell institutional-inner">
+<p>Universidade de São Paulo</p>
+<nav aria-label="Links institucionais"><a href="https://www.usp.br/" rel="external">USP</a>
+<a href="https://www.ime.usp.br/" rel="external">IME-USP</a>
+<a href="https://prpg.usp.br/" rel="external">PRPG</a></nav></div></div>
+<div class="shell brand-row"><a aria-label="SIADoce — Sistema de Informações Acadêmicas – Docentes" class="brand sidebar-brand" href="../index.html"><span aria-hidden="true" class="brand-lockup"><span class="site-mark">SIA</span>
+<span class="brand-divider"></span>
+<span class="sidebar-brand-copy brand-name"><strong>SIADoce</strong>
+<small>Sistema de Informações Acadêmicas – Docentes</small></span></span></a>
+<div class="header-actions"><span class="instance-chip" title="Programa de Pós-Graduação em Ciência da Computação — IME-USP">PPGCC · IME-USP</span>
+<button aria-label="Alternar tema" class="sidebar-theme-button icon-button" id="themeToggle" type="button">
+<span aria-hidden="true" class="theme-indicator"></span>
+<span class="sidebar-theme-copy"><strong>Tema</strong>
+</span></button>
+<button aria-controls="siteSidebar" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="mobileMenuToggle" type="button">
+<span aria-hidden="true" class="menu-lines"></span>
+<span>Menu</span></button></div></div></header>
+<nav aria-label="Navegação principal" class="site-rail" id="siteSidebar"><a aria-label="SIADoce — início" class="rail-brand" href="../index.html"><span aria-hidden="true" class="rail-mark">SIA</span>
+<span><strong>SIADoce</strong><small>Sistema de Informações Acadêmicas – Docentes</small></span>
+</a>
+<button class="rail-close" id="mobileMenuClose" type="button">Fechar menu</button>
+<div class="rail-links"><a href="../index.html">Visão geral</a>
+<a href="../docentes/index.html">Docentes</a>
+<div class="rail-children"><a href="../docentes/index.html#docentesTable" data-ancora-publica="lista-publica-titulo">Lista de docentes</a>
+<a href="../docentes/index.html#docenteMetrics" data-ancora-publica="consulta-agregada">Indicadores</a></div><a id="rail-producao" href="../producao/index.html" aria-current="page">Produção docente</a>
+<div aria-labelledby="rail-producao" class="rail-children" role="group">
+<a href="../producao/openalex/criterios/index.html">OpenAlex</a>
+<a href="../producao/analise-geral/index.html">Lattes</a></div><a href="../titulados/index.html">Titulações</a>
+<div class="rail-children"><a href="../titulados/index.html#por-orientador"><span class="somente-publico">Por ano</span><span class="somente-institucional">Por orientador e ano</span></a>
+<a href="../titulados/index.html#evolucao-mensal">Evolução mensal</a></div><a href="../alertas/index.html">Alertas</a><a href="../configuracoes/index.html">Configurações</a></div></nav>
+<button aria-label="Fechar menu" class="sidebar-scrim" id="sidebarScrim" tabindex="-1" type="button"></button>
+<div class="content-shell">
+<main class="main" id="conteudo" tabindex="-1"><noscript>Ative o JavaScript para consultar os dados interativos.</noscript>
+<header class="page-heading production-heading"><h1>Produção docente</h1></header>
+<nav class="production-source-choice" aria-label="Escolha a fonte das publicações">
+  <a href="openalex/criterios/index.html">
+    <strong>Análise das publicações no OpenAlex</strong>
+    <span>Obras indexadas, tipos de publicação e citações.</span>
+  </a>
+  <a href="analise-geral/index.html">
+    <strong>Análise das publicações no Lattes</strong>
+    <span>Artigos em periódicos e congressos por faixa de classificação.</span>
+  </a>
+</nav>
+<p class="production-researcher-link"><a href="openalex/criterios/index.html#pesquisador">Analisar um pesquisador por nome no OpenAlex</a></p>
+<details class="production-legacy" id="historico-lattes">
+<summary>Histórico por ano e análise avulsa do Lattes</summary>
+<div class="global-actions production-legacy-links">
+<a class="button quiet" href="#avulsa-heading">Analisar outro currículo</a>
+<a class="button" href="https://docs.google.com/spreadsheets/d/1TF6Fhi7EjhiSU59mGqVsbbR55OeQdjZiTvHvhSxLeOc/edit?usp=drivesdk" rel="noopener external" target="_blank">Abrir planilha no Google Drive</a>
+<a class="button quiet" href="#criterios-producao">Entender os critérios</a></div>
+<section class="production-page" data-detail-url="docentes/detalhe/index.html" id="production-app">
+<div aria-live="polite" class="production-metrics">
+<article><strong id="production-count">—</strong><span>Docentes</span></article>
+<article><strong id="production-classified">—</strong><span>Artigos classificados</span><small>Periódicos · A1–A8</small></article>
+<article><strong id="production-pending">—</strong><span>Artigos pendentes</span><small>Em periódicos</small></article>
+<article><strong id="production-events">—</strong><span>Registros em eventos</span><small id="production-events-summary"></small></article><small class="production-coverage-note" id="production-missing-cv"></small></div>
+<div class="production-card">
+<div class="production-toolbar">
+<div>
+<h2>Histórico por docente</h2>
+<p aria-live="polite" id="production-result-count"></p></div>
+<div class="production-filters">
+<label>Período<select id="production-year"><option selected="" value="all">Todos</option><option value="last3">Últimos 3 anos</option><option value="last2">Últimos 2 anos</option><option value="last1">Último ano</option></select></label>
+<label>Buscar docente<input autocomplete="off" id="production-search" placeholder="Nome do docente" type="search"/></label></div></div>
+<div aria-label="Tabela de produção anual; role para ver todas as colunas" class="production-table-scroll" role="region" tabindex="0"><table class="production-table" id="production-rows"><caption class="sr-only">Histórico por docente, com uma linha por ano, contagem de artigos por faixa, pontos de referência e pendências.</caption><thead>
+<tr>
+<th aria-sort="ascending" class="production-name" scope="col">
+<button data-production-sort="nome" type="button">Docente <span aria-hidden="true">↕</span></button></th>
+<th scope="col">Ano</th>
+<th scope="col">Registros<br/>no CV</th>
+<th scope="col">A1</th>
+<th scope="col">A2</th>
+<th scope="col">A3</th>
+<th scope="col">A4</th>
+<th scope="col">A5</th>
+<th scope="col">A6</th>
+<th scope="col">A7</th>
+<th scope="col">A8</th>
+<th scope="col">
+<button data-production-sort="pontos" type="button">Pontos de<br/>referência <span aria-hidden="true">↕</span></button></th>
+<th scope="col">Periódicos<br/>pendentes</th>
+<th scope="col">Eventos<br/>classificados</th>
+<th scope="col">Eventos<br/>pendentes</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="production-empty" hidden="" id="production-empty">Nenhum docente corresponde à busca.</p><noscript>
+<p class="production-empty">Ative o JavaScript para consultar a tabela por docente e abrir os detalhes das publicações. A planilha no Google Drive permanece disponível pelo link acima.</p></noscript>
+<p class="production-table-footnote">A1 = 1 · A2 = 0,875 · A3 = 0,750 · A4 = 0,625. A5–A8 permanecem visíveis e não entram nesta soma. As faixas contam apenas registros já classificados. Pendências não são pontuação zero; consulte a coluna “Registros no CV” e os detalhes do ano.</p></div>
+<section aria-labelledby="production-detail-title" class="production-detail production-card" hidden="" id="production-detail">
+<div class="production-detail-heading">
+<div>
+<p class="eyebrow" id="production-detail-year"></p>
+<h2 id="production-detail-title" tabindex="-1"></h2>
+<p id="production-detail-summary"></p>
+<p id="production-detail-cv-date"></p></div>
+<div class="global-actions" id="production-detail-links"></div></div>
+<div id="production-detail-content"></div></section>
+<section aria-labelledby="production-criteria-title" class="production-criteria production-card" id="criterios-producao">
+<h2 id="production-criteria-title">Como ler os pontos de referência</h2>
+<h3>Dados e classificação</h3><ul>
+<li><strong>Fonte:</strong> artigos completos dos PDFs Lattes processados. Não há consulta ao Lattes em tempo real.</li>
+<li><strong>Periódicos:</strong> maior percentil disponível entre Scopus e JCR. As métricas de <strong>2025</strong> são usadas em todos os anos como referência local, sem representar classificação histórica. A identificação exige ISSN exato, título único ou variante validada.</li>
+<li><strong>Eventos:</strong> H5 do próprio evento, com fontes, artigo completo e critérios editoriais verificados. O percentil da revista ou série de anais não é usado.</li></ul>
+<h3>Faixas iniciais e pontos por artigo</h3>
+<div aria-label="Faixas, métricas e pontos; role para ver todas as colunas" class="production-criteria-scroll" role="region" tabindex="0"><table aria-describedby="production-criteria-table-note" class="production-criteria-table"><caption class="sr-only">Referências iniciais para periódicos e eventos e pesos usados na soma individual.</caption><thead>
+<tr>
+<th scope="col">Faixa</th>
+<th scope="col">Percentil do periódico</th>
+<th scope="col">H5 do evento</th>
+<th scope="col">Pontos</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">A1</th>
+<td>≥ 87,5</td>
+<td>≥ 35</td>
+<td>1,000</td></tr>
+<tr>
+<th scope="row">A2</th>
+<td>75 a &lt; 87,5</td>
+<td>25–34</td>
+<td>0,875</td></tr>
+<tr>
+<th scope="row">A3</th>
+<td>62,5 a &lt; 75</td>
+<td>20–24</td>
+<td>0,750</td></tr>
+<tr>
+<th scope="row">A4</th>
+<td>50 a &lt; 62,5</td>
+<td>15–19</td>
+<td>0,625</td></tr>
+<tr>
+<th scope="row">A5</th>
+<td>37,5 a &lt; 50</td>
+<td>12–14</td>
+<td>—</td></tr>
+<tr>
+<th scope="row">A6</th>
+<td>25 a &lt; 37,5</td>
+<td>9–11</td>
+<td>—</td></tr>
+<tr>
+<th scope="row">A7</th>
+<td>12,5 a &lt; 25</td>
+<td>6–8</td>
+<td>—</td></tr>
+<tr>
+<th scope="row">A8</th>
+<td>0 a &lt; 12,5</td>
+<td>1–5</td>
+<td>—</td></tr></tbody></table></div>
+<p id="production-criteria-table-note"><strong>A5–A8 ficam fora desta soma</strong>, sem significar qualidade zero. Eventos podem ter ajustes documentados por recomendações CE-SBC ou tradição.</p>
+<h3>Subsídios para credenciamento e recredenciamento</h3>
+<div class="production-policy-grid">
+<section aria-labelledby="production-policy-evidence">
+<h4 id="production-policy-evidence">1. Produção e formação</h4><ul>
+<li><strong>Produção:</strong> avaliar qualidade, regularidade e vínculo com as linhas de pesquisa, não somente total de pontos.</li>
+<li><strong>Dissertações e teses:</strong> na avaliação da CAPES, valoriza-se uma produção bibliográfica qualificada por dissertação e, por tese, ao menos uma publicação com percentil <strong>superior a 50%</strong> no Scopus/WoS ou H5 equivalente.</li>
+<li><strong>Participação discente:</strong> examinar publicações com alunos e egressos de até cinco anos, considerando o ano da publicação. Produção discente/egressa e produção docente têm, cada uma, peso de <strong>30% no quesito Formação e produção intelectual</strong>.</li></ul>
+<p class="production-policy-source"><a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-ficha.pdf/@@display-file/file#page=6" rel="external">Ficha acadêmica · itens 2.3–2.4, pp. 6–8</a></p></section>
+<section aria-labelledby="production-policy-supervision">
+<h4 id="production-policy-supervision">2. Atuação e capacidade de orientação</h4><ul>
+<li><strong>Atuação:</strong> considerar disciplinas, orientações concluídas, projetos financiados, cooperação, liderança científica, organização de eventos.</li>
+<li><strong>Carga de orientação:</strong> para orientadores sem experiência, o documento limita novos orientados a <strong>dois por ano</strong>. No geral, desaconselha mais de <strong>oito simultâneos</strong>; acima de <strong>doze</strong>, exige justificativa do programa.</li>
+<li><strong>Trajetórias distintas:</strong> registrar licenças maternidade/parental.</li></ul>
+<p class="production-policy-source"><a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-ficha.pdf/@@display-file/file#page=5" rel="external">Ficha · pp. 5 e 8</a> · <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-docarea.pdf/@@display-file/file#page=13" rel="external">Documento de Área · § 1.4, pp. 13–16</a></p></section>
+<section aria-labelledby="production-policy-local">
+<h4 id="production-policy-local">3. Decisões da CCP — sugestões</h4><ul>
+<li><strong>Período:</strong> O quadriênio CAPES é <strong>2025–2028</strong>; a opção “Todos” desta tabela pode incluir anos externos a ele.</li>
+<li><strong>Ingresso e renovação:</strong> no ingresso, examinar trajetória, aderência e plano de atuação; na renovação, confrontar os compromissos com produção, formação de alunos e disciplinas realizadas.</li>
+<li><strong>Patamares:</strong> simular combinações de pontuação, publicações qualificadas e contribuição à formação. Comparar o efeito em cada uma das quatro áreas e a concentração dos resultados em poucos docentes.</li>
+<li><strong>Aplicação:</strong> conferir pendências e currículos antes de decidir. Registrar exceções muito bem justificadas.</li></ul></section>
+<section aria-labelledby="production-policy-program">
+<h4 id="production-policy-program">4. Contribuição para a nota 6</h4><ul>
+<li><strong>Seleção coletiva:</strong> o indicador bibliográfico usa as <strong>4N produções mais relevantes do programa</strong>, com soma ponderada dividida por N, em que N é a média de permanentes no quadriênio. Não são quatro artigos obrigatórios por docente, nem a soma dos totais individuais desta página.</li>
+<li><strong>Periódicos e eventos:</strong> artigos na mesma faixa têm o mesmo peso bibliográfico. A antiga proporção máxima de três artigos completos em eventos para um em periódico foi retirada.</li>
+<li><strong>Excelência:</strong> nota 6 pressupõe a maioria das oito dimensões: formação; produção; distribuição entre docentes; reconhecimento nacional; reconhecimento internacional; comparação internacional; nucleação/colaboração; impacto. Não decorre de um mero corte de pontos.</li></ul>
+<p class="production-policy-source"><a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-ficha.pdf/@@display-file/file#page=7" rel="external">Ficha · item 2.4, pp. 7–8</a> · <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-docarea.pdf/@@display-file/file#page=20" rel="external">Área · pp. 20–21</a> e <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-docarea.pdf/@@display-file/file#page=28" rel="external">28–29</a></p></section></div>
+<h3>Fontes</h3>
+<div class="production-source-links"><a href="https://docs.google.com/spreadsheets/d/1TF6Fhi7EjhiSU59mGqVsbbR55OeQdjZiTvHvhSxLeOc/edit?usp=drivesdk" rel="noopener external" target="_blank">Periódicos e eventos no Google Drive</a>
+<a class="somente-publico" download="" href="../downloads/publicacoes.md">Publicações extraídas dos Lattes</a>
+<a class="arquivo-institucional somente-institucional" data-arquivo-institucional="../publicacoes.md" data-download="">Publicações extraídas dos Lattes</a>
+<a class="somente-publico" download="" href="../downloads/eventos.md">Registros de eventos</a>
+<a class="arquivo-institucional somente-institucional" data-arquivo-institucional="../eventos.md" data-download="">Registros de eventos</a>
+<a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-ficha.pdf/@@display-file/file" rel="external">Ficha oficial de Computação 2025–2028</a>
+<a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/sobre-a-avaliacao/areas-avaliacao/sobre-as-areas-de-avaliacao/colegio-de-ciencias-exatas-tecnologicas-e-multidisciplinar/ciencias-exatas-e-da-terra/ciencia-da-computacao/computacao-docarea.pdf/@@display-file/file" rel="external">Documento de Área de Computação 2025–2028</a></div></section>
+<section aria-labelledby="avulsa-heading" class="production-card production-avulsa">
+<div class="production-toolbar">
+<div>
+<h2 id="avulsa-heading">Analisar outro currículo</h2>
+<p>Abra a análise gerada pelo script local para consultar a pontuação de referência de outro docente.</p></div>
+<button class="button quiet" hidden="" id="avulsa-clear" type="button">Limpar análise</button></div>
+<div class="production-avulsa-controls">
+<div aria-label="Downloads para analisar um currículo" class="production-avulsa-downloads"><a class="button primary" download="" href="../downloads/analisador-lattes.zip">Baixar scripts e catálogo (ZIP)</a>
+<a class="button quiet" download="" href="../downloads/guia-analisar-lattes.md">Baixar guia de instalação</a></div>
+<div class="production-avulsa-help">
+<p>O mesmo pacote atende Windows, macOS e Linux. Requer Python 3.10+, PowerShell 7 e <code>pdftotext</code>; veja o guia para instalar.</p><ol>
+<li>Baixe e extraia o ZIP. Na pasta <strong>Analisador-Lattes</strong>, salve o PDF completo do Lattes junto dos scripts.</li>
+<li>Abra o terminal nessa pasta e execute, ajustando o nome do PDF e os anos:<div class="production-script-command"><strong>Windows · PowerShell</strong><pre><code>.\analisar-lattes.ps1 walner.pdf -Inicio {inicio} -Fim {fim}</code></pre></div>
+<div class="production-script-command"><strong>macOS / Linux · Terminal</strong><pre><code>bash analisar-lattes.sh walner.pdf -Inicio {inicio} -Fim {fim}</code></pre></div></li></ol></div>
+<label class="production-avulsa-file" for="avulsa-file">Abrir resultado da análise
+<input accept=".json,application/json" aria-describedby="avulsa-status" id="avulsa-file" type="file"/></label>
+<p aria-live="polite" id="avulsa-status" role="status"></p></div>
+<section aria-label="Resultado da análise avulsa" hidden="" id="avulsa-result"><ul class="production-avulsa-warnings" hidden="" id="avulsa-warnings"></ul>
+<div aria-label="Tabela da análise avulsa; role para ver todas as colunas" class="production-table-scroll" role="region" tabindex="0"><table class="production-table" id="avulsa-rows"><caption class="sr-only">Produção do currículo analisado, por ano e total, com contagem por faixa, pontos de referência e pendências.</caption><thead>
+<tr>
+<th class="production-name" scope="col">Docente</th>
+<th scope="col">Ano</th>
+<th scope="col">Registros<br/>no CV</th>
+<th scope="col">A1</th>
+<th scope="col">A2</th>
+<th scope="col">A3</th>
+<th scope="col">A4</th>
+<th scope="col">A5</th>
+<th scope="col">A6</th>
+<th scope="col">A7</th>
+<th scope="col">A8</th>
+<th scope="col">Pontos de<br/>referência</th>
+<th scope="col">Periódicos<br/>pendentes</th>
+<th scope="col">Eventos<br/>classificados</th>
+<th scope="col">Eventos<br/>pendentes</th></tr></thead>
+<tbody></tbody></table></div></section></section></section>
+</details>
+<script defer="" src="../js/producao.js"></script>
+<script defer="" src="../js/producao-avulsa.js"></script></main>
+<footer class="site-footer footer">
+<div class="shell footer-grid">
+<div class="footer-brand"><span class="footer-lockup"><span aria-hidden="true" class="site-mark">SIA</span><strong>SIADoce</strong></span>
+<p>Sistema de Informações Acadêmicas – Docentes</p>
+<p class="footer-instance">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p></div>
+<div>
+<h2>Instância institucional</h2>
+<p>Programa de Pós-Graduação em Ciência da Computação</p>
+<p>Instituto de Matemática e Estatística</p></div>
+<div>
+<h2>Links úteis</h2><ul>
+<li><a href="https://uspdigital.usp.br/janus/" rel="external">Sistema Janus</a></li>
+<li><a href="https://www.ime.usp.br/pos/" rel="external">Pós-Graduação do IME</a></li></ul></div></div>
+<div class="footer-bottom">
+<div class="shell">
+<p>Universidade de São Paulo · SIADoce</p></div></div></footer></div></div>
+<script defer="" src="../js/controle.js"></script></body></html>

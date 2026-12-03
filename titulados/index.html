@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<link href="../assets/sia.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#142d69" name="theme-color"/>
+<meta content="Sistema institucional de apoio ao acompanhamento docente dos programas de pós-graduação da Universidade de São Paulo." name="description"/><title>Titulações · SIADoce | Sistema de Informações Acadêmicas</title>
+<link href="../css/controle.css" rel="stylesheet"/>
+<link href="../css/titulados.css" rel="stylesheet"/>
+<link href="../css/indicadores.css" rel="stylesheet"/>
+<link href="../css/sia-doce.css" rel="stylesheet"/>
+<script defer="" src="../dados/dados.js"></script>
+<script defer="" src="../js/paginas.js"></script></head>
+<body class="site-body" data-pagina="titulados"><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell" id="appShell">
+<header class="site-header">
+<div class="institutional-bar">
+<div class="shell institutional-inner">
+<p>Universidade de São Paulo</p>
+<nav aria-label="Links institucionais"><a href="https://www.usp.br/" rel="external">USP</a>
+<a href="https://www.ime.usp.br/" rel="external">IME-USP</a>
+<a href="https://prpg.usp.br/" rel="external">PRPG</a></nav></div></div>
+<div class="shell brand-row"><a aria-label="SIADoce — Sistema de Informações Acadêmicas – Docentes" class="brand sidebar-brand" href="../index.html"><span aria-hidden="true" class="brand-lockup"><span class="site-mark">SIA</span>
+<span class="brand-divider"></span>
+<span class="sidebar-brand-copy brand-name"><strong>SIADoce</strong>
+<small>Sistema de Informações Acadêmicas – Docentes</small></span></span></a>
+<div class="header-actions"><span class="instance-chip" title="Programa de Pós-Graduação em Ciência da Computação — IME-USP">PPGCC · IME-USP</span>
+<button aria-label="Alternar tema" class="sidebar-theme-button icon-button" id="themeToggle" type="button">
+<span aria-hidden="true" class="theme-indicator"></span>
+<span class="sidebar-theme-copy"><strong>Tema</strong>
+</span></button>
+<button aria-controls="siteSidebar" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="mobileMenuToggle" type="button">
+<span aria-hidden="true" class="menu-lines"></span>
+<span>Menu</span></button></div></div></header>
+<nav aria-label="Navegação principal" class="site-rail" id="siteSidebar"><a aria-label="SIADoce — início" class="rail-brand" href="../index.html"><span aria-hidden="true" class="rail-mark">SIA</span>
+<span><strong>SIADoce</strong><small>Sistema de Informações Acadêmicas – Docentes</small></span>
+</a>
+<button class="rail-close" id="mobileMenuClose" type="button">Fechar menu</button>
+<div class="rail-links"><a href="../index.html">Visão geral</a>
+<a href="../docentes/index.html">Docentes</a>
+<div class="rail-children"><a href="../docentes/index.html#docentesTable" data-ancora-publica="lista-publica-titulo">Lista de docentes</a>
+<a href="../docentes/index.html#docenteMetrics" data-ancora-publica="consulta-agregada">Indicadores</a></div><a id="rail-producao" href="../producao/index.html">Produção docente</a>
+<div aria-labelledby="rail-producao" class="rail-children" role="group">
+<a href="../producao/openalex/criterios/index.html">OpenAlex</a>
+<a href="../producao/analise-geral/index.html">Lattes</a></div><a aria-current="page" href="../titulados/index.html">Titulações</a>
+<div class="rail-children"><a href="../titulados/index.html#por-orientador"><span class="somente-publico">Por ano</span><span class="somente-institucional">Por orientador e ano</span></a>
+<a href="../titulados/index.html#evolucao-mensal">Evolução mensal</a></div><a href="../alertas/index.html">Alertas</a><a href="../configuracoes/index.html">Configurações</a></div></nav>
+<button aria-label="Fechar menu" class="sidebar-scrim" id="sidebarScrim" tabindex="-1" type="button"></button>
+<div class="content-shell">
+<main class="main" id="conteudo" tabindex="-1"><noscript>Ative o JavaScript para consultar os dados interativos.</noscript>
+<section class="page-heading annual-heading">
+<div>
+<p class="eyebrow">Formação · mestrado e doutorado</p>
+<h1>Titulações</h1>
+<p class="lead"><span class="somente-institucional">Quantidades por orientador e evolução mensal, em uma só página.</span><span class="somente-publico">Titulações anuais e evolução mensal de mestrado, doutorado e doutorado direto.</span></p>
+<p class="annual-period">Período considerado: <strong></strong></p></div>
+<div class="global-actions"><a class="button quiet" href="../index.html">Página inicial</a>
+<button class="button primary" id="annual-print" type="button">Imprimir</button></div></section>
+<nav aria-label="Nesta página" class="titulations-nav"><a class="button primary" href="#por-orientador">Titulações anuais</a><a class="button quiet" href="#evolucao-mensal">Evolução mensal e totais anuais</a></nav>
+<section aria-label="Quantidades de titulados por ano" class="annual-page" id="por-orientador">
+<div class="titulations-section-heading">
+<h2>Titulações anuais</h2>
+<p>Docentes plenos, específicos e vencidos com orientando.</p></div>
+<div class="annual-metrics">
+<article><span>Orientadores acompanhados</span><strong></strong><small>mesmo grupo do painel de docentes</small></article>
+<article class="annual-metric-me"><span>Mestrado</span><strong></strong><small>ME · dissertações</small></article>
+<article class="annual-metric-do"><span>Doutorado e direto</span><strong></strong><small>DO/DD · teses</small></article>
+<article class="annual-metric-total"><span>Total de titulações</span><strong></strong><small>no período e nesta lista</small></article></div>
+<div class="annual-table-card">
+<div class="somente-publico">
+<div class="annual-table-toolbar"><h2>Titulações por ano</h2></div>
+<div class="annual-table-scroll" role="region" tabindex="0" aria-label="Totais anuais de titulações"><table class="annual-table annual-program-table" aria-describedby="annual-coverage">
+<caption class="annual-sr-only">Titulações do grupo acompanhado, por ano e modalidade.</caption>
+<thead><tr><th scope="col">Ano</th><th scope="col">Mestrado</th><th scope="col">Doutorado e direto</th><th scope="col">Total</th></tr></thead>
+<tbody></tbody><tfoot></tfoot></table></div></div>
+<div class="annual-table-toolbar somente-institucional">
+<div>
+<h2>Orientadores × anos</h2>
+<p aria-live="polite" id="annual-row-count"></p></div>
+<label class="annual-search" for="annual-search">Buscar orientador<input autocomplete="off" id="annual-search" placeholder="Digite um nome" type="search"/></label></div>
+<p class="annual-reading-note somente-institucional" id="annual-reading-note"><span class="annual-key annual-key-me">ME</span> Mestrado <span class="annual-key annual-key-do">DO/DD</span> Soma de doutorado e doutorado direto. As titulações são contadas pela Data situação no Janus. Clique no cabeçalho de uma coluna para ordenar; clique novamente para inverter.</p>
+<div aria-label="Tabela anual de titulações; role para ver todos os anos e orientadores" class="annual-table-scroll somente-institucional" role="region" tabindex="0"><table aria-describedby="annual-reading-note annual-coverage" class="annual-table"><caption class="annual-sr-only">Quantidades por orientador e ano. Cada ano contém as colunas ME e DO/DD. Valores zero indicam ausência de defesas no intervalo coberto.</caption><thead></thead>
+<tbody></tbody><tfoot></tfoot></table></div>
+<p class="annual-empty" hidden="" id="annual-empty">Nenhum orientador encontrado para esta busca.</p>
+<div class="annual-coverage" id="annual-coverage"><strong>Cobertura dos dados</strong><div id="annual-coverage-years"></div>
+<p>O grupo inclui docentes plenos, específicos e vencidos com orientando, inclusive quem não tem titulações. O credenciamento considera <a class="arquivo-institucional" data-arquivo-institucional="../orientadores.pdf">orientadores.pdf</a> e os orientandos no Janus. Cada titulação é atribuída à orientação principal.</p>
+<p>Fonte das titulações e do período: <a class="arquivo-institucional" data-arquivo-institucional="../janus.pdf">janus.pdf</a>, relatório Estatísticas por orientador. A data de situação define o ano e o mês de cada titulação.</p></div></div></section>
+<section aria-label="Titulações mensais" class="monthly-page" id="evolucao-mensal">
+<div class="titulations-section-heading">
+<h2>Evolução mensal das titulações</h2>
+<p>Docentes plenos, específicos e vencidos com orientando, como na tabela anual e no painel de docentes.</p></div>
+<div class="monthly-toolbar">
+<p id="monthly-period"></p>
+<button class="button quiet" id="monthly-export" type="button">Baixar tabela CSV</button></div>
+<div class="monthly-summary" id="monthly-summary"></div>
+<p class="monthly-note" id="monthly-coverage"></p>
+<div class="monthly-charts">
+<article class="monthly-chart-card">
+<header>
+<div>
+<h2>Comparação entre anos</h2>
+<p>Janeiro a dezembro + total anual · meses com escala comum · totais com escala própria, igual entre os anos</p></div><span id="titulados-coverage"></span></header>
+<div class="monthly-legend"><span class="legend-me">Mestrado</span><span class="legend-do">Doutorado / direto</span></div>
+<div class="monthly-chart" id="chart-titulados"></div>
+<p class="monthly-chart-footnote">* Total parcial: soma apenas os meses cobertos pelo PDF.</p></article></div>
+<section aria-labelledby="compare-title" class="monthly-compare">
+<div class="monthly-compare-heading">
+<h2 id="compare-title">Comparar dois meses</h2>
+<div>
+<label>De <select id="compare-from"></select></label>
+<label>Para <select id="compare-to"></select></label></div></div>
+<div aria-live="polite" class="monthly-comparisons" id="monthly-comparisons"></div></section>
+<section aria-labelledby="monthly-table-title" class="monthly-table-card">
+<header>
+<h2 id="monthly-table-title">Todos os meses</h2>
+<p>— sem informação · * mês parcialmente coberto. Passe o cursor ou use o foco para consultar a fonte.</p></header>
+<div aria-label="Tabela mensal, role horizontalmente para ver todas as colunas" class="monthly-table-scroll" role="region" tabindex="0"><table class="monthly-table"><thead>
+<tr>
+<th scope="col">Mês</th>
+<th scope="col">Mestrado</th>
+<th scope="col">Doutorado / direto</th>
+<th scope="col">Total</th></tr></thead>
+<tbody id="monthly-rows"></tbody></table></div></section><details class="monthly-method"><summary>Fontes, cobertura e critérios de contagem</summary>
+<p><strong>Titulados:</strong> contagem pela Data situação dos registros de titulação em <a class="arquivo-institucional" data-arquivo-institucional="../janus.pdf">janus.pdf</a>, relatório Estatísticas por orientador. O painel apresenta mestrado e a soma de doutorado e doutorado direto dos docentes plenos, específicos e vencidos com orientando. Um mês fora da cobertura do PDF fica sem informação, nunca com zero.</p>
+<p>Todos os anos do período do PDF aparecem de janeiro a dezembro. Meses fora da cobertura ficam sem valor. Totais anuais com cobertura incompleta e meses parcialmente cobertos são identificados e não entram no cálculo automático da variação entre meses. A geração lê as titulações de janus.pdf, sem planilha complementar.</p></details><noscript>
+<p>Ative o JavaScript para visualizar os gráficos e a tabela interativa.</p></noscript>
+<script defer="" src="../js/indicadores-mensais.js"></script></section>
+<script defer="" src="../js/titulados-por-ano.js"></script></main>
+<footer class="site-footer footer">
+<div class="shell footer-grid">
+<div class="footer-brand"><span class="footer-lockup"><span aria-hidden="true" class="site-mark">SIA</span><strong>SIADoce</strong></span>
+<p>Sistema de Informações Acadêmicas – Docentes</p>
+<p class="footer-instance">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p></div>
+<div>
+<h2>Instância institucional</h2>
+<p>Programa de Pós-Graduação em Ciência da Computação</p>
+<p>Instituto de Matemática e Estatística</p></div>
+<div>
+<h2>Links úteis</h2><ul>
+<li><a href="https://uspdigital.usp.br/janus/" rel="external">Sistema Janus</a></li>
+<li><a href="https://www.ime.usp.br/pos/" rel="external">Pós-Graduação do IME</a></li></ul></div></div>
+<div class="footer-bottom">
+<div class="shell">
+<p>Universidade de São Paulo · SIADoce</p></div></div></footer></div></div>
+<script defer="" src="../js/controle.js"></script></body></html>

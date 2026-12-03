@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<link href="../../assets/sia.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#142d69" name="theme-color"/>
+<meta content="Sistema institucional de apoio ao acompanhamento docente dos programas de pós-graduação da Universidade de São Paulo." name="description"/><title>Produção no OpenAlex · SIADoce | Sistema de Informações Acadêmicas</title>
+<link href="../../css/controle.css" rel="stylesheet"/>
+<link href="../../css/producao.css" rel="stylesheet"/>
+<link href="../../css/openalex.css" rel="stylesheet"/>
+<script defer="" src="../../dados/dados.js"></script>
+<script defer="" src="../../dados/openalex/indice.js"></script>
+<script defer src="../../dados/openalex/obras.js"></script>
+<script defer="" src="../../js/paginas.js"></script></head>
+<body class="site-body" data-pagina="producao/openalex"><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell" id="appShell">
+<header class="site-header">
+<div class="institutional-bar">
+<div class="shell institutional-inner">
+<p>Universidade de São Paulo</p>
+<nav aria-label="Links institucionais"><a href="https://www.usp.br/" rel="external">USP</a>
+<a href="https://www.ime.usp.br/" rel="external">IME-USP</a>
+<a href="https://prpg.usp.br/" rel="external">PRPG</a></nav></div></div>
+<div class="shell brand-row"><a aria-label="SIADoce — Sistema de Informações Acadêmicas – Docentes" class="brand sidebar-brand" href="../../index.html">
+<span aria-hidden="true" class="brand-lockup">
+<span class="site-mark">SIA</span>
+<span class="brand-divider"></span>
+<span class="sidebar-brand-copy brand-name"><strong>SIADoce</strong>
+<small>Sistema de Informações Acadêmicas – Docentes</small></span></span></a>
+<div class="header-actions">
+<span class="instance-chip" title="Programa de Pós-Graduação em Ciência da Computação — IME-USP">PPGCC · IME-USP</span>
+<button aria-label="Alternar tema" class="sidebar-theme-button icon-button" id="themeToggle" type="button">
+<span aria-hidden="true" class="theme-indicator"></span>
+<span class="sidebar-theme-copy"><strong>Tema</strong>
+</span></button>
+<button aria-controls="siteSidebar" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="mobileMenuToggle" type="button">
+<span aria-hidden="true" class="menu-lines"></span>
+<span>Menu</span></button></div></div></header>
+<nav aria-label="Navegação principal" class="site-rail" id="siteSidebar"><a aria-label="SIADoce — início" class="rail-brand" href="../../index.html">
+<span aria-hidden="true" class="rail-mark">SIA</span>
+<span><strong>SIADoce</strong><small>Sistema de Informações Acadêmicas – Docentes</small></span>
+</a>
+<button class="rail-close" id="mobileMenuClose" type="button">Fechar menu</button>
+<div class="rail-links"><a href="../../index.html">Visão geral</a>
+<a href="../../docentes/index.html">Docentes</a>
+<div class="rail-children"><a href="../../docentes/index.html#docentesTable" data-ancora-publica="lista-publica-titulo">Lista de docentes</a>
+<a href="../../docentes/index.html#docenteMetrics" data-ancora-publica="consulta-agregada">Indicadores</a></div>
+<a id="rail-producao" href="../../producao/index.html">Produção docente</a>
+<div aria-labelledby="rail-producao" class="rail-children" role="group">
+<a href="../../producao/openalex/criterios/index.html">OpenAlex</a>
+<a href="../../producao/analise-geral/index.html">Lattes</a></div><a href="../../titulados/index.html">Titulações</a>
+<div class="rail-children"><a href="../../titulados/index.html#por-orientador">
+<span class="somente-publico">Por ano</span>
+<span class="somente-institucional">Por orientador e ano</span></a>
+<a href="../../titulados/index.html#evolucao-mensal">Evolução mensal</a></div><a href="../../alertas/index.html">Alertas</a><a href="../../configuracoes/index.html">Configurações</a></div></nav>
+<button aria-label="Fechar menu" class="sidebar-scrim" id="sidebarScrim" tabindex="-1" type="button"></button>
+<div class="content-shell">
+<main class="main" id="conteudo" tabindex="-1">
+  <header class="page-heading production-heading oa-heading">
+    <div>
+      <p class="eyebrow">Produção docente</p>
+      <h1>Publicações no OpenAlex</h1>
+      <p>Explore as obras dos docentes do PPGCC e exporte a seleção.</p>
+    </div>
+    <div class="global-actions">
+      <a class="button primary" href="criterios/index.html">Critérios por docente</a>
+      <a class="button quiet" href="#arquivos">Arquivos por docente</a>
+    </div>
+  </header>
+  <div class="production-page oa-page">
+    <noscript>Ative o JavaScript para consultar os arquivos por docente.</noscript>
+    <p id="oa-error" class="production-empty" role="alert" hidden>Não foi possível carregar o índice da coleta do OpenAlex.</p>
+    <section id="oa-summary" class="oa-summary" aria-label="Cobertura da coleta" hidden>
+      <div><span>Docentes com dados</span><strong id="oa-coverage"></strong></div>
+      <div><span>Obras distintas</span><strong id="oa-works"></strong></div>
+      <div><span>Última coleta</span><strong id="oa-date"></strong></div>
+    </section>
+    <section class="production-card oa-explorar" id="publicacoes" aria-labelledby="ob-titulo">
+      <header class="production-toolbar">
+        <h2 id="ob-titulo">Filtrar publicações</h2>
+        <button type="reset" form="ob-filtros" class="button quiet">Limpar filtros</button>
+      </header>
+      <p id="ob-erro" role="alert" hidden>Não foi possível carregar a lista de obras. Os arquivos individuais estão disponíveis abaixo.</p>
+      <form id="ob-filtros" class="ob-filtros" autocomplete="off">
+        <label class="ob-larga">Título, DOI ou veículo<input name="busca" type="search" placeholder="Palavras do título, DOI, periódico ou evento"></label>
+        <label class="ob-larga">Docente<select name="docente"><option value="">Todos os docentes</option></select></label>
+        <label>Ano inicial<select name="inicio"><option value="">Qualquer ano</option></select></label>
+        <label>Ano final<select name="fim"><option value="">Qualquer ano</option></select></label>
+        <label>Tipo no OpenAlex<select name="tipo"><option value="">Todos os tipos</option></select></label>
+        <label>Faixa no SiADoCe<select name="faixa">
+          <option value="">Todas as classificações</option><optgroup label="Faixas confirmadas"></optgroup>
+          <option value="a_conferir">A conferir</option><option value="fora_escopo">Fora do escopo</option>
+        </select></label>
+        <label>Acesso aberto<select name="acesso"><option value="">Todos</option><option value="aberto">Sim</option><option value="fechado">Não</option><option value="nd">Sem informação</option></select></label>
+        <label>Citações mínimas<input name="citacoes" type="number" min="0" step="1" inputmode="numeric" placeholder="Sem mínimo"></label>
+        <label>Autoria no programa<select name="autoria"><option value="">Todas</option><option value="varios">Dois ou mais docentes</option><option value="um">Um docente</option></select></label>
+        <label>Ordenar por<select name="ordem"><option value="recentes">Mais recentes</option><option value="citadas">Mais citadas</option><option value="titulo">Título (A–Z)</option></select></label>
+      </form>
+      <p id="ob-aviso" class="ob-aviso" role="alert" hidden></p>
+      <div class="ob-resultado">
+        <p id="ob-contagem" role="status" aria-live="polite"></p>
+        <button class="button quiet" id="ob-csv" type="button" disabled>Baixar seleção (CSV)</button>
+      </div>
+      <div id="ob-lista" aria-label="Publicações encontradas"></div>
+      <nav class="ob-paginas" aria-label="Páginas de publicações" hidden>
+        <button class="button quiet" id="ob-anterior" type="button">Anterior</button>
+        <span id="ob-pagina" aria-live="polite"></span>
+        <button class="button quiet" id="ob-proxima" type="button">Próxima</button>
+      </nav>
+    </section>
+    <section class="production-card" id="arquivos" aria-labelledby="oa-title">
+      <div class="production-toolbar">
+        <div><h2 id="oa-title">Arquivos por docente</h2><p id="oa-count" aria-live="polite"></p></div>
+        <a id="oa-zip" class="button quiet" download hidden>Baixar dados do programa (ZIP)</a>
+        <div class="production-filters">
+          <label>Buscar docente<input type="search" id="oa-search" placeholder="Nome do docente" autocomplete="off"></label>
+          <label>Situação<select id="oa-filter">
+            <option value="">Todos</option>
+            <option value="disponivel">Com arquivo</option>
+            <option value="pendente">Com ressalva ou pendência</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="oa-scroll">
+        <table class="oa-table">
+          <caption class="sr-only">Perfis no OpenAlex, número de obras, citações e downloads por docente</caption>
+          <thead><tr><th scope="col">Docente</th><th scope="col">Obras</th><th scope="col">Citações</th><th scope="col">Baixar</th></tr></thead>
+          <tbody id="oa-rows"></tbody>
+        </table>
+      </div>
+      <p id="oa-empty" class="production-empty" hidden>Nenhum docente corresponde aos filtros.</p>
+      <p id="oa-download-status" class="production-empty" role="status"></p>
+      <div class="oa-notes">
+        <p>O CSV traz uma linha por obra. O JSON inclui também o perfil e as autorias. Os arquivos abrangem todos os anos e as afiliações do perfil.</p>
+        <p>Uma coautoria entre docentes aparece no arquivo de cada autor e conta uma vez no total de obras distintas. As citações correspondem à data indicada na coleta.</p>
+      </div>
+    </section>
+  </div>
+  <script defer src="../../js/openalex.js"></script>
+  <script defer src="../../js/openalex-obras.js"></script>
+</main>
+<footer class="site-footer footer">
+<div class="shell footer-grid">
+<div class="footer-brand">
+<span class="footer-lockup">
+<span aria-hidden="true" class="site-mark">SIA</span><strong>SIADoce</strong></span>
+<p>Sistema de Informações Acadêmicas – Docentes</p>
+<p class="footer-instance">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p></div>
+<div>
+<h2>Instância institucional</h2>
+<p>Programa de Pós-Graduação em Ciência da Computação</p>
+<p>Instituto de Matemática e Estatística</p></div>
+<div>
+<h2>Links úteis</h2><ul>
+<li><a href="https://uspdigital.usp.br/janus/" rel="external">Sistema Janus</a></li>
+<li><a href="https://www.ime.usp.br/pos/" rel="external">Pós-Graduação do IME</a></li></ul></div></div>
+<div class="footer-bottom">
+<div class="shell">
+<p>Universidade de São Paulo · SIADoce</p></div></div></footer></div></div>
+<script defer="" src="../../js/controle.js"></script></body></html>

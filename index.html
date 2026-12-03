@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<link href="assets/sia.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#142d69" name="theme-color"/>
+<meta content="Sistema institucional de apoio ao acompanhamento docente dos programas de pós-graduação da Universidade de São Paulo." name="description"/><title>SIADoce | Sistema de Informações Acadêmicas</title>
+<link href="./css/controle.css" rel="stylesheet"/>
+<link href="./css/inicio.css" rel="stylesheet"/>
+<link href="./css/sia-doce.css" rel="stylesheet"/>
+<script defer="" src="./dados/dados.js"></script>
+<script defer="" src="./js/paginas.js"></script></head>
+<body class="site-body" data-pagina="."><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell" id="appShell">
+<header class="site-header">
+<div class="institutional-bar">
+<div class="shell institutional-inner">
+<p>Universidade de São Paulo</p>
+<nav aria-label="Links institucionais"><a href="https://www.usp.br/" rel="external">USP</a>
+<a href="https://www.ime.usp.br/" rel="external">IME-USP</a>
+<a href="https://prpg.usp.br/" rel="external">PRPG</a></nav></div></div>
+<div class="shell brand-row"><a aria-label="SIADoce — Sistema de Informações Acadêmicas – Docentes" class="brand sidebar-brand" href="./index.html"><span aria-hidden="true" class="brand-lockup"><span class="site-mark">SIA</span>
+<span class="brand-divider"></span>
+<span class="sidebar-brand-copy brand-name"><strong>SIADoce</strong>
+<small>Sistema de Informações Acadêmicas – Docentes</small></span></span></a>
+<div class="header-actions"><span class="instance-chip" title="Programa de Pós-Graduação em Ciência da Computação — IME-USP">PPGCC · IME-USP</span>
+<button aria-label="Alternar tema" class="sidebar-theme-button icon-button" id="themeToggle" type="button">
+<span aria-hidden="true" class="theme-indicator"></span>
+<span class="sidebar-theme-copy"><strong>Tema</strong>
+</span></button>
+<button aria-controls="siteSidebar" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="mobileMenuToggle" type="button">
+<span aria-hidden="true" class="menu-lines"></span>
+<span>Menu</span></button></div></div></header>
+<nav aria-label="Navegação principal" class="site-rail" id="siteSidebar"><a aria-label="SIADoce — início" class="rail-brand" href="./index.html"><span aria-hidden="true" class="rail-mark">SIA</span>
+<span><strong>SIADoce</strong><small>Sistema de Informações Acadêmicas – Docentes</small></span>
+</a>
+<button class="rail-close" id="mobileMenuClose" type="button">Fechar menu</button>
+<div class="rail-links"><a aria-current="page" href="./index.html">Visão geral</a>
+<a href="./docentes/index.html">Docentes</a>
+<div class="rail-children"><a href="./docentes/index.html#docentesTable" data-ancora-publica="lista-publica-titulo">Lista de docentes</a>
+<a href="./docentes/index.html#docenteMetrics" data-ancora-publica="consulta-agregada">Indicadores</a></div><a id="rail-producao" href="./producao/index.html">Produção docente</a>
+<div aria-labelledby="rail-producao" class="rail-children" role="group">
+<a href="./producao/openalex/criterios/index.html">OpenAlex</a>
+<a href="./producao/analise-geral/index.html">Lattes</a></div><a href="./titulados/index.html">Titulações</a>
+<div class="rail-children"><a href="./titulados/index.html#por-orientador"><span class="somente-publico">Por ano</span><span class="somente-institucional">Por orientador e ano</span></a>
+<a href="./titulados/index.html#evolucao-mensal">Evolução mensal</a></div><a href="./alertas/index.html">Alertas</a><a href="./configuracoes/index.html">Configurações</a></div></nav>
+<button aria-label="Fechar menu" class="sidebar-scrim" id="sidebarScrim" tabindex="-1" type="button"></button>
+<div class="content-shell">
+<main class="main" id="conteudo" tabindex="-1"><noscript>Ative o JavaScript para consultar os dados interativos.</noscript>
+<section class="page-heading home-heading" id="resumo">
+<div>
+<p class="eyebrow">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p>
+<h1>SIADoce</h1>
+<p class="lead">Consulte os docentes acompanhados, as titulações, a produção acadêmica e os alertas de acompanhamento do PPGCC.</p></div>
+<div aria-label="Acessos principais" class="home-actions home-actions-orbit"><a class="button primary" href="./docentes/index.html">Abrir docentes</a>
+<a class="button quiet" href="./titulados/index.html">Titulações</a>
+<a class="button quiet" href="./alertas/index.html">Alertas</a>
+<a class="button quiet" href="./producao/index.html">Produção docente</a></div></section>
+<section aria-label="Resumo e documentos" class="home-overview">
+<div aria-label="Resumo da build" class="home-snapshot">
+<article class="home-stat home-stat-period"><span>Período</span>
+<strong></strong></article>
+<article class="home-stat home-stat-docentes"><span>Docentes</span>
+<strong></strong>
+<div aria-label="Docentes por tipo de credenciamento" class="home-stat-breakdown"><small><b></b> plenos</small>
+<small><b></b> específicos</small>
+<small><b></b> vencidos</small></div></article>
+<article class="home-stat home-stat-alunos"><span>Alunos ativos</span>
+<strong></strong></article>
+<article class="home-stat home-stat-lattes"><span>CV Lattes pendentes</span>
+<strong></strong>
+<small><span class="somente-institucional">Orientadores sem PDF local</span><span class="somente-publico">Sem currículo na coleta do programa</span></small></article></div>
+<div aria-label="Documentos disponíveis" class="home-documents-card">
+<div class="home-documents-heading">
+<h2>Documentos disponíveis</h2>
+<p>Dados do sistema e referências do programa. Abra a planilha principal ou selecione um arquivo para baixar.</p></div>
+<div class="home-documents-grid">
+<div class="home-document-section">
+<h3>Fontes dos dados</h3><ul class="home-document-links">
+<li class="somente-institucional"><a class="arquivo-institucional" data-arquivo-institucional="./janus.pdf" data-download="">janus.pdf</a></li>
+<li class="somente-institucional"><a class="arquivo-institucional" data-arquivo-institucional="./orientadores.pdf" data-download="">orientadores.pdf</a></li>
+<li class="somente-institucional"><a class="arquivo-institucional" data-arquivo-institucional="./disciplinas.pdf" data-download="">disciplinas.pdf</a></li>
+<li><a href="https://docs.google.com/spreadsheets/d/1TF6Fhi7EjhiSU59mGqVsbbR55OeQdjZiTvHvhSxLeOc/edit?usp=drivesdk" rel="noopener external" target="_blank">Periódicos e eventos · planilha no Google Drive</a></li>
+<li class="somente-institucional"><a class="arquivo-institucional" data-arquivo-institucional="./areas.md" data-download="">areas.md (opcional)</a></li></ul></div>
+<div class="home-document-section">
+<h3>Normas</h3><ul class="home-document-links">
+<li><a download="" href="./NORMAS/Pos%20CC%20-%20regimento.pdf">Pos CC - regimento.pdf</a></li>
+<li><a download="" href="./NORMAS/Pos%20IME%20-%20regimento.pdf">Pos IME - regimento.pdf</a></li>
+<li><a download="" href="./NORMAS/Pos%20USP%20-%20regimento.pdf">Pos USP - regimento.pdf</a></li></ul></div>
+<div class="home-document-section">
+<h3>Documentos de apoio</h3><ul class="home-document-links">
+<li><a download="" href="./DIRETRIZES/Avalia%c3%a7%c3%a3o%20perman%c3%aancia%20-%20CAPES.pdf">Avaliação permanência - CAPES.pdf</a></li>
+<li><a download="" href="./DIRETRIZES/Diretrizes%20avalia%c3%a7%c3%a3o%20-%20CAPES.pdf">Diretrizes avaliação - CAPES.pdf</a></li>
+<li><a download="" href="./DIRETRIZES/Docentes%20perm-visi-colab.pdf">Docentes perm-visi-colab.pdf</a></li>
+<li><a download="" href="./DIRETRIZES/Documento%20de%20%c3%a1rea%20-%20CC%20-%20CAPES.pdf">Documento de área - CC - CAPES.pdf</a></li>
+<li><a download="" href="./DIRETRIZES/Qualis-eventos.pdf">Qualis-eventos.pdf</a></li></ul></div></div></div></section>
+<section aria-labelledby="home-cv-title" class="home-lattes-missing">
+<div class="home-lattes-missing-heading">
+<div>
+<h2 id="home-cv-title">CV Lattes pendentes</h2>
+<p><span class="somente-institucional">Orientadores sem currículo em PDF na base local.</span><span class="somente-publico">Docentes cujo currículo Lattes não consta da coleta do programa.</span></p></div><span></span></div><ul class="home-missing-list"></ul>
+<p class="home-ok-note" hidden>Todos os orientadores credenciados têm um PDF correspondente na base local.</p></section></main>
+<footer class="site-footer footer">
+<div class="shell footer-grid">
+<div class="footer-brand"><span class="footer-lockup"><span aria-hidden="true" class="site-mark">SIA</span><strong>SIADoce</strong></span>
+<p>Sistema de Informações Acadêmicas – Docentes</p>
+<p class="footer-instance">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p></div>
+<div>
+<h2>Instância institucional</h2>
+<p>Programa de Pós-Graduação em Ciência da Computação</p>
+<p>Instituto de Matemática e Estatística</p></div>
+<div>
+<h2>Links úteis</h2><ul>
+<li><a href="https://uspdigital.usp.br/janus/" rel="external">Sistema Janus</a></li>
+<li><a href="https://www.ime.usp.br/pos/" rel="external">Pós-Graduação do IME</a></li></ul></div></div>
+<div class="footer-bottom">
+<div class="shell">
+<p>Universidade de São Paulo · SIADoce</p></div></div></footer></div></div>
+<script defer="" src="./js/controle.js"></script></body></html>

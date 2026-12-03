@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<link href="../assets/sia.css" rel="stylesheet"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#142d69" name="theme-color"/>
+<meta content="Sistema institucional de apoio ao acompanhamento docente dos programas de pós-graduação da Universidade de São Paulo." name="description"/><title>Acompanhamento docente · SIADoce | Sistema de Informações Acadêmicas</title>
+<link href="../css/controle.css" rel="stylesheet"/>
+<link href="../css/producao.css" rel="stylesheet"/>
+<link href="../css/sia-doce.css" rel="stylesheet"/>
+<script defer="" src="../dados/dados.js"></script>
+<script defer="" src="../dados/producao.js"></script>
+<script defer="" src="../js/paginas.js"></script></head>
+<body class="site-body" data-pagina="docentes"><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="app-shell" id="appShell">
+<header class="site-header">
+<div class="institutional-bar">
+<div class="shell institutional-inner">
+<p>Universidade de São Paulo</p>
+<nav aria-label="Links institucionais"><a href="https://www.usp.br/" rel="external">USP</a>
+<a href="https://www.ime.usp.br/" rel="external">IME-USP</a>
+<a href="https://prpg.usp.br/" rel="external">PRPG</a></nav></div></div>
+<div class="shell brand-row"><a aria-label="SIADoce — Sistema de Informações Acadêmicas – Docentes" class="brand sidebar-brand" href="../index.html"><span aria-hidden="true" class="brand-lockup"><span class="site-mark">SIA</span>
+<span class="brand-divider"></span>
+<span class="sidebar-brand-copy brand-name"><strong>SIADoce</strong>
+<small>Sistema de Informações Acadêmicas – Docentes</small></span></span></a>
+<div class="header-actions"><span class="instance-chip" title="Programa de Pós-Graduação em Ciência da Computação — IME-USP">PPGCC · IME-USP</span>
+<button aria-label="Alternar tema" class="sidebar-theme-button icon-button" id="themeToggle" type="button">
+<span aria-hidden="true" class="theme-indicator"></span>
+<span class="sidebar-theme-copy"><strong>Tema</strong>
+</span></button>
+<button aria-controls="siteSidebar" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="mobileMenuToggle" type="button">
+<span aria-hidden="true" class="menu-lines"></span>
+<span>Menu</span></button></div></div></header>
+<nav aria-label="Navegação principal" class="site-rail" id="siteSidebar"><a aria-label="SIADoce — início" class="rail-brand" href="../index.html"><span aria-hidden="true" class="rail-mark">SIA</span>
+<span><strong>SIADoce</strong><small>Sistema de Informações Acadêmicas – Docentes</small></span>
+</a>
+<button class="rail-close" id="mobileMenuClose" type="button">Fechar menu</button>
+<div class="rail-links"><a href="../index.html">Visão geral</a>
+<a aria-current="page" href="../docentes/index.html">Docentes</a>
+<div class="rail-children"><a href="../docentes/index.html#docentesTable" data-ancora-publica="lista-publica-titulo">Lista de docentes</a>
+<a href="../docentes/index.html#docenteMetrics" data-ancora-publica="consulta-agregada">Indicadores</a></div><a id="rail-producao" href="../producao/index.html">Produção docente</a>
+<div aria-labelledby="rail-producao" class="rail-children" role="group">
+<a href="../producao/openalex/criterios/index.html">OpenAlex</a>
+<a href="../producao/analise-geral/index.html">Lattes</a></div><a href="../titulados/index.html">Titulações</a>
+<div class="rail-children"><a href="../titulados/index.html#por-orientador"><span class="somente-publico">Por ano</span><span class="somente-institucional">Por orientador e ano</span></a>
+<a href="../titulados/index.html#evolucao-mensal">Evolução mensal</a></div><a href="../alertas/index.html">Alertas</a><a href="../configuracoes/index.html">Configurações</a></div></nav>
+<button aria-label="Fechar menu" class="sidebar-scrim" id="sidebarScrim" tabindex="-1" type="button"></button>
+<div class="content-shell">
+<main class="main" id="conteudo" tabindex="-1"><noscript>Ative o JavaScript para consultar os dados interativos.</noscript>
+<section class="page-heading" id="resumo">
+<div>
+<p class="eyebrow">SIADoce</p>
+<h1>Acompanhamento docente</h1>
+<div class="docente-period-highlight"><span>Período de referência (Janus)</span>
+<strong id="janusPeriodoResumo"></strong></div>
+<p class="lead"><span class="somente-institucional">Dados consolidados do Janus e do Currículo Lattes, com indicadores e alertas de acompanhamento.</span><span class="somente-publico">Consulte o credenciamento, o perfil bibliográfico de cada docente e o número de alunos ativos por modalidade.</span></p></div>
+<div class="global-actions"><a class="button quiet" href="../producao/index.html">Análise das publicações</a>
+<button class="button primary somente-institucional" id="exportDocentesPdf" type="button">Exportar docentes.pdf</button></div></section>
+<section class="production-page somente-publico" aria-labelledby="lista-publica-titulo">
+<div class="production-card">
+<div class="production-toolbar">
+<div><h2 id="lista-publica-titulo">Lista de docentes</h2><p id="lista-publica-contagem" role="status"></p></div>
+<div class="production-filters">
+<label>Credenciamento<select id="lista-publica-categoria"><option value="">Todos</option></select></label>
+<label>Buscar docente<input autocomplete="off" id="lista-publica-busca" placeholder="Nome do docente" type="search"/></label>
+</div></div>
+<div class="production-table-scroll" role="region" tabindex="0" aria-label="Docentes e currículos">
+<table class="data-table faculty-directory"><thead><tr><th scope="col">Docente</th><th scope="col">Credenciamento</th><th scope="col">Currículo Lattes</th></tr></thead>
+<tbody id="lista-publica-docentes"></tbody></table></div>
+</div>
+<section aria-label="Indicadores do grupo acompanhado" class="consulta-agregada" id="consulta-agregada"></section>
+</section>
+<section aria-labelledby="docentesTitle" class="panel active somente-institucional" id="docentesPanel">
+<div class="section-title">
+<div>
+<h2 id="docentesTitle">Docentes</h2>
+<p>Visualização consolidada de orientações Janus e produção Lattes.</p>
+<p class="cell-muted" hidden id="docente-titulacoes-fonte"><span></span> titulações no período dos docentes acompanhados: plenos, específicos e vencidos com orientando. Tabelas, gráficos, contagens e médias usam esse mesmo grupo.</p></div></div>
+<div class="docente-top-grid">
+<div class="metric-grid" id="docenteMetrics"></div>
+<section aria-labelledby="docenteOverviewTitle" class="docente-overview">
+<div>
+<h3 id="docenteOverviewTitle">Documentos disponíveis</h3>
+<p>Arquivos de entrada, normas e documentos de apoio à avaliação.</p></div>
+<div class="docente-overview-grid">
+<div class="source-card source-card-documents">
+<div class="home-documents-stack">
+<div class="home-document-column">
+<div class="home-document-group">
+<h2>Arquivos usados na geração</h2><ul class="home-file-list">
+<li><a class="arquivo-institucional" data-arquivo-institucional="../janus.pdf">janus.pdf</a></li>
+<li><a class="arquivo-institucional" data-arquivo-institucional="../orientadores.pdf">orientadores.pdf</a></li>
+<li><a class="arquivo-institucional" data-arquivo-institucional="../disciplinas.pdf">disciplinas.pdf</a></li>
+<li><a class="arquivo-institucional" data-arquivo-institucional="../areas.md">areas.md (opcional)</a></li></ul></div>
+<div class="home-document-group">
+<h2>Normas</h2><ul class="home-file-list">
+<li><a href="../NORMAS/Pos%20CC%20-%20regimento.pdf">Pos CC - regimento.pdf</a></li>
+<li><a href="../NORMAS/Pos%20IME%20-%20regimento.pdf">Pos IME - regimento.pdf</a></li>
+<li><a href="../NORMAS/Pos%20USP%20-%20regimento.pdf">Pos USP - regimento.pdf</a></li></ul></div></div>
+<div class="home-document-column">
+<div class="home-document-group">
+<h2>Documentos de apoio</h2><ul class="home-file-list">
+<li><a href="../DIRETRIZES/Avalia%c3%a7%c3%a3o%20perman%c3%aancia%20-%20CAPES.pdf">Avaliação permanência - CAPES.pdf</a></li>
+<li><a href="../DIRETRIZES/Diretrizes%20avalia%c3%a7%c3%a3o%20-%20CAPES.pdf">Diretrizes avaliação - CAPES.pdf</a></li>
+<li><a href="../DIRETRIZES/Docentes%20perm-visi-colab.pdf">Docentes perm-visi-colab.pdf</a></li>
+<li><a href="../DIRETRIZES/Documento%20de%20%c3%a1rea%20-%20CC%20-%20CAPES.pdf">Documento de área - CC - CAPES.pdf</a></li>
+<li><a href="../DIRETRIZES/Qualis-eventos.pdf">Qualis-eventos.pdf</a></li></ul></div></div></div></div></div></section></div>
+<section aria-label="Gráficos por área" class="docente-visuals analytics-end area-visuals">
+<div class="section-title charts-title">
+<div>
+<h2>Gráficos por área</h2>
+<p>Comparações agregadas entre áreas de concentração.</p></div></div>
+<article class="chart-card">
+<h3>Docentes por área</h3>
+<div id="docenteAreaFacultyChart"></div></article>
+<article class="chart-card">
+<h3>Alunos ativos por área</h3>
+<div id="docenteAreaChart"></div></article>
+<article class="chart-card">
+<h3>Titulações por área</h3>
+<div id="docenteFormationChart"></div></article>
+<article class="chart-card">
+<h3>Desligamentos por área</h3>
+<div id="docenteDisconnectionChart"></div></article>
+<article class="chart-card">
+<h3>Tempo médio ME por área</h3>
+<div id="docenteTimeMeChart"></div></article>
+<article class="chart-card">
+<h3>Tempo médio DO por área</h3>
+<div id="docenteTimeDoChart"></div></article>
+<article class="chart-card">
+<h3>Tempo médio DD por área</h3>
+<div id="docenteTimeDdChart"></div></article></section>
+<section aria-label="Gráficos de alertas docentes" class="docente-visuals analytics-end alert-visuals">
+<div class="section-title charts-title">
+<div>
+<h2>Alertas</h2>
+<p>Identificação de riscos.</p></div></div>
+<article class="chart-card alert-card-low-active">
+<h3>Poucos alunos</h3>
+<div id="docenteLowActiveChart"></div></article>
+<article class="chart-card alert-card-overload">
+<h3>Muitos alunos</h3>
+<div id="docenteOverloadChart"></div></article>
+<article class="chart-card alert-card-evasion">
+<h3>Evasão alta (%)</h3>
+<p>Pelo menos 3 alunos distintos no período do Janus, incluindo ativos. A taxa considera as orientações encerradas.</p>
+<div id="docenteHighEvasionChart"></div></article>
+<article class="chart-card alert-card-publications">
+<h3>Poucas publicações</h3>
+<div id="docenteNoPublicationChart"></div></article>
+<article class="chart-card alert-card-disciplines">
+<h3>Poucas disciplinas</h3>
+<div id="docenteDisciplinesChart"></div></article>
+<article class="chart-card alert-card-credential-expiration">
+<h3>Credenciamento a vencer</h3>
+<div id="docenteCredentialExpirationChart"></div></article>
+<article class="chart-card alert-card-projects">
+<h3>Projetos coordenados</h3>
+<div id="docenteProjectsChart"></div></article></section>
+<div aria-label="Filtros de docentes" class="toolbar">
+<label><span>Busca</span>
+<input id="docenteSearch" placeholder="Nome, área, evento" type="search"/>
+</label>
+<label><span>Área</span>
+<select id="areaFilter"></select>
+</label>
+<label><span>Status</span>
+<select id="docenteStatusFilter"><option value="">Todos</option><option value="green">Ok</option><option value="yellow">Atenção</option><option value="red">Crítico</option></select></label></div>
+<section class="table-shell wide docentes-panel-table">
+<h3>Docentes</h3>
+<p class="docente-sort-note" id="docenteSortNote" role="status"></p>
+<div class="table-scroll"><table class="data-table docentes-table" id="docentesTable"><thead>
+<tr>
+<th scope="col">
+<button aria-label="Ordenar por nome do docente" aria-pressed="false" class="docente-sort-button" data-docente-sort="nome" data-sort-label="nome do docente" title="Ordenar por nome do docente; clique novamente para inverter" type="button"><span class="docente-sort-label">Docente</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por área" aria-pressed="false" class="docente-sort-button" data-docente-sort="area" data-sort-label="área" title="Ordenar por área; clique novamente para inverter" type="button"><span class="docente-sort-label">Área</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por tipo de credenciamento" aria-pressed="false" class="docente-sort-button" data-docente-sort="tipo" data-sort-label="tipo de credenciamento" title="Ordenar por tipo de credenciamento; clique novamente para inverter" type="button"><span class="docente-sort-label">Tipo</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th class="docente-active-heading" scope="col">
+<button aria-label="Ordenar por total de alunos ativos" aria-pressed="false" class="docente-sort-button" data-docente-sort="ativo_total" data-sort-label="total de alunos ativos" title="Ordenar por total de alunos ativos; clique novamente para inverter" type="button"><span class="docente-sort-label">Ativos</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por total de titulados" aria-pressed="false" class="docente-sort-button" data-docente-sort="titulado_total" data-sort-label="total de titulados" title="Ordenar por total de titulados; clique novamente para inverter" type="button"><span class="docente-sort-label">Titulados</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por total de desligados" aria-pressed="false" class="docente-sort-button" data-docente-sort="desligado_total" data-sort-label="total de desligados" title="Ordenar por total de desligados; clique novamente para inverter" type="button"><span class="docente-sort-label">Desligados</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por evasão" aria-pressed="false" class="docente-sort-button" data-docente-sort="evasao" data-sort-label="evasão" title="Ordenar por evasão; clique novamente para inverter" type="button"><span class="docente-sort-label">Evasão</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col"><span class="docente-heading-label">Tempo médio</span></th>
+<th scope="col">
+<button aria-label="Ordenar por publicações Lattes" aria-pressed="false" class="docente-sort-button" data-docente-sort="lattes" data-sort-label="publicações Lattes" title="Ordenar por publicações Lattes; clique novamente para inverter" type="button"><span class="docente-sort-label">Lattes</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por disciplinas" aria-pressed="false" class="docente-sort-button" data-docente-sort="disciplinas" data-sort-label="disciplinas" title="Ordenar por disciplinas; clique novamente para inverter" type="button"><span class="docente-sort-label">Disciplinas</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th>
+<th scope="col">
+<button aria-label="Ordenar por quantidade de alertas" aria-pressed="false" class="docente-sort-button" data-docente-sort="alertas" data-sort-label="quantidade de alertas" title="Ordenar por quantidade de alertas; clique novamente para inverter" type="button"><span class="docente-sort-label">Alertas</span><span aria-hidden="true" class="docente-sort-arrow">↕</span></button></th></tr></thead>
+<tbody></tbody></table></div></section>
+<section aria-labelledby="docenteAlertSummaryTitle" class="table-shell wide docente-alert-summary-panel">
+<div class="table-shell-header">
+<h3 id="docenteAlertSummaryTitle">Resumo dos docentes com alertas</h3><a class="button primary arquivo-institucional" data-arquivo-institucional="../relatorio-alertas-docentes.pdf" rel="noopener" target="_blank">Imprimir PDF</a></div>
+<div id="docenteAlertSummary"></div></section></section></main>
+<footer class="site-footer footer">
+<div class="shell footer-grid">
+<div class="footer-brand"><span class="footer-lockup"><span aria-hidden="true" class="site-mark">SIA</span><strong>SIADoce</strong></span>
+<p>Sistema de Informações Acadêmicas – Docentes</p>
+<p class="footer-instance">Programa de Pós-Graduação em Ciência da Computação — IME-USP</p></div>
+<div>
+<h2>Instância institucional</h2>
+<p>Programa de Pós-Graduação em Ciência da Computação</p>
+<p>Instituto de Matemática e Estatística</p></div>
+<div>
+<h2>Links úteis</h2><ul>
+<li><a href="https://uspdigital.usp.br/janus/" rel="external">Sistema Janus</a></li>
+<li><a href="https://www.ime.usp.br/pos/" rel="external">Pós-Graduação do IME</a></li></ul></div></div>
+<div class="footer-bottom">
+<div class="shell">
+<p>Universidade de São Paulo · SIADoce</p></div></div></footer></div></div>
+<script defer="" src="../js/controle.js"></script></body></html>
