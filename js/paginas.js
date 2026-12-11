@@ -124,12 +124,17 @@
     const buscar = $("#lista-publica-busca");
     const categoria = $("#lista-publica-categoria");
     const filtroAlertas = $("#lista-publica-alertas");
+    const tipoAlerta = $("#lista-publica-tipo-alerta");
     for (const chave of Object.keys(categoriaDocente)) {
       if (nomes.some(d => d.categoria === chave)) categoria.add(new Option(categoriaDocente[chave], chave));
     }
     const grupo = nomes.map(d => ({...d, ...dados.indicadores_docentes?.[d.id]}));
     const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     const compararTexto = new Intl.Collator("pt-BR", {sensitivity: "base", numeric: true});
+    const tipos = new Set(grupo.flatMap(d => (d.alertas || []).map(a => a.tipo)));
+    Array.from(tipos, tipo => new Option(tituloTipoAlerta(tipo), tipo))
+      .sort((a, b) => compararTexto.compare(a.text, b.text))
+      .forEach(opcao => tipoAlerta.add(opcao));
     const numero = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 2});
     const cabecalhos = Array.from(lista.closest("table").querySelectorAll("th[data-coluna]"));
     const porCurso = ["ativos", "titulados", "desligados"];
@@ -206,10 +211,15 @@
     });
     function filtrar() {
       const termos = normalizar(buscar.value).split(/\s+/).filter(Boolean);
+      const semAlertas = filtroAlertas.value === "nenhum";
+      tipoAlerta.disabled = semAlertas;
+      if (semAlertas) tipoAlerta.value = "";
       const visiveis = grupo.filter(d => {
         if (categoria.value && d.categoria !== categoria.value) return false;
-        if (filtroAlertas.value === "nenhum" && d.alertas?.length !== 0) return false;
-        if (["red", "yellow"].includes(filtroAlertas.value) && !d.alertas?.some(a => a.gravidade === filtroAlertas.value)) return false;
+        if (semAlertas && d.alertas?.length !== 0) return false;
+        if (!semAlertas && (tipoAlerta.value || filtroAlertas.value) && !d.alertas?.some(a =>
+          (!tipoAlerta.value || a.tipo === tipoAlerta.value) &&
+          (!filtroAlertas.value || a.gravidade === filtroAlertas.value))) return false;
         return termos.every(termo => normalizar(d.nome).includes(termo));
       }).sort(comparar);
       for (const th of cabecalhos) {
@@ -232,6 +242,7 @@
     buscar.addEventListener("input", filtrar);
     categoria.addEventListener("change", filtrar);
     filtroAlertas.addEventListener("change", filtrar);
+    tipoAlerta.addEventListener("change", filtrar);
     filtrar();
     const anterior = {"#docentesTable": "#lista-publica-titulo", "#docenteMetrics": "#consulta-agregada"};
     function abrirAncoraAnterior() {

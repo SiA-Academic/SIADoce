@@ -33,6 +33,7 @@
 @media (max-width: 600px) {
   .faculty-toolbar .production-filters { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
   .faculty-toolbar .production-filters label { min-width: 0; }
+  .faculty-toolbar .production-filters label:has(#lista-publica-tipo-alerta),
   .faculty-toolbar .production-filters label:last-child { grid-column: 1 / -1; }
   .faculty-toolbar .production-filters input, .faculty-toolbar .production-filters select { width: 100%; min-width: 0; box-sizing: border-box; }
   .faculty-directory th[scope="row"] { max-width: 8rem; }
