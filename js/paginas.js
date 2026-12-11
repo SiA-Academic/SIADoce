@@ -72,6 +72,10 @@
     return;
   }
   const resumo = institucional ? resumoInstitucional() : dados.resumo;
+  function dataDosAlertas() {
+    const data = resumo.alertas?.calculados_em;
+    return data ? "Alertas calculados em " + data.split("-").reverse().join("/") : "";
+  }
   if (institucional) {
     const titulacoes = $("#docente-titulacoes-fonte");
     const total = dados.docentes.titulados_fonte?.total_no_periodo;
@@ -119,32 +123,115 @@
     }
     const buscar = $("#lista-publica-busca");
     const categoria = $("#lista-publica-categoria");
+    const filtroAlertas = $("#lista-publica-alertas");
     for (const chave of Object.keys(categoriaDocente)) {
       if (nomes.some(d => d.categoria === chave)) categoria.add(new Option(categoriaDocente[chave], chave));
     }
-    const porNome = nomes.slice().sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    const grupo = nomes.map(d => ({...d, ...dados.indicadores_docentes?.[d.id]}));
     const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const compararTexto = new Intl.Collator("pt-BR", {sensitivity: "base", numeric: true});
+    const numero = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 2});
+    const cabecalhos = Array.from(lista.closest("table").querySelectorAll("th[data-coluna]"));
+    const porCurso = ["ativos", "titulados", "desligados"];
+    const textuais = ["nome", "area", "credenciamento"];
+    let colunaAtual = "nome";
+    let crescente = true;
+
+    function valor(d, coluna) {
+      if (coluna === "credenciamento") return categoriaDocente[d.categoria];
+      if (coluna === "alertas") return d.alertas?.length;
+      if (coluna.startsWith("tempo_")) return d.tempo_medio?.[coluna.slice(6)];
+      if (porCurso.includes(coluna)) return d[coluna] && soma(Object.values(d[coluna]));
+      return d[coluna];
+    }
+    function comparar(a, b) {
+      const va = valor(a, colunaAtual);
+      const vb = valor(b, colunaAtual);
+      const ausenteA = va == null || va === "";
+      const ausenteB = vb == null || vb === "";
+      if (ausenteA !== ausenteB) return ausenteA ? 1 : -1;
+      const diferenca = ausenteA ? 0 : typeof va === "number" ? va - vb : compararTexto.compare(va, vb);
+      return (crescente ? diferenca : -diferenca) || compararTexto.compare(a.nome, b.nome);
+    }
+    function celula(d, coluna) {
+      const td = el(coluna === "nome" ? "th" : "td");
+      const v = valor(d, coluna);
+      if (coluna === "nome") {
+        td.scope = "row";
+        const perfil = "docentes/detalhe/index.html?id=" + encodeURIComponent(d.id);
+        td.append(link(d.nome, perfil));
+        if (d.lattes_url) td.append(link("Currículo Lattes", d.lattes_url, "faculty-cv"));
+      } else if (coluna === "alertas" && v > 0) {
+        const detalhes = el("details", null, "faculty-alerts");
+        detalhes.append(el("summary", v + (v === 1 ? " alerta" : " alertas")));
+        const motivos = el("ul");
+        for (const alerta of d.alertas) {
+          const item = el("li");
+          const nivel = alerta.gravidade === "red" ? "Crítico" : "Atenção";
+          item.append(el("strong", nivel + " · " + tituloTipoAlerta(alerta.tipo)));
+          if (alerta.motivo) item.append(el("span", alerta.motivo));
+          motivos.append(item);
+        }
+        detalhes.append(motivos);
+        td.append(detalhes);
+      } else if (porCurso.includes(coluna) && v != null) {
+        const contagens = d[coluna];
+        const modalidades = contagens["DO/DD"]
+          ? [["ME", contagens.ME], ["DO/DD", contagens.DO + contagens.DD + contagens["DO/DD"]]]
+          : [["ME", contagens.ME], ["DO", contagens.DO], ["DD", contagens.DD]];
+        td.append(el("strong", v), el("small", modalidades.map(([curso, n]) => curso + " " + n).join(" · ")));
+      } else if (v == null || v === "") {
+        td.textContent = "—";
+        if (coluna === "evasao" && d.evasao_motivo) td.title = d.evasao_motivo;
+      } else {
+        td.textContent = typeof v === "number" ? numero.format(v) + (coluna === "evasao" ? "%" : "") : v;
+      }
+      return td;
+    }
+    cabecalhos.forEach(th => {
+      const coluna = th.dataset.coluna;
+      const rotulo = th.textContent;
+      const botao = el("button", rotulo);
+      botao.type = "button";
+      botao.setAttribute("aria-label", "Ordenar por " + rotulo);
+      const seta = el("span", null, "faculty-sort-arrow");
+      seta.setAttribute("aria-hidden", "true");
+      botao.append(seta);
+      th.replaceChildren(botao);
+      botao.addEventListener("click", () => {
+        crescente = coluna === colunaAtual ? !crescente : textuais.includes(coluna);
+        colunaAtual = coluna;
+        filtrar();
+      });
+    });
     function filtrar() {
       const termos = normalizar(buscar.value).split(/\s+/).filter(Boolean);
-      const visiveis = porNome.filter(d => (!categoria.value || d.categoria === categoria.value) &&
-        termos.every(termo => normalizar(d.nome).includes(termo)));
-      lista.replaceChildren();
-      for (const docente of visiveis) {
-        const linha = lista.insertRow();
-        const nome = el("th");
-        nome.scope = "row";
-        nome.append(link(docente.nome, "docentes/detalhe/index.html?id=" + encodeURIComponent(docente.id)));
-        linha.append(nome);
-        linha.insertCell().textContent = categoriaDocente[docente.categoria] || "—";
-        const cv = linha.insertCell();
-        if (docente.lattes_url) cv.append(link("Lattes", docente.lattes_url));
-        else cv.textContent = "Indisponível";
+      const visiveis = grupo.filter(d => {
+        if (categoria.value && d.categoria !== categoria.value) return false;
+        if (filtroAlertas.value === "nenhum" && d.alertas?.length !== 0) return false;
+        if (["red", "yellow"].includes(filtroAlertas.value) && !d.alertas?.some(a => a.gravidade === filtroAlertas.value)) return false;
+        return termos.every(termo => normalizar(d.nome).includes(termo));
+      }).sort(comparar);
+      for (const th of cabecalhos) {
+        const ativa = th.dataset.coluna === colunaAtual;
+        if (ativa) th.setAttribute("aria-sort", crescente ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+        th.querySelector(".faculty-sort-arrow").textContent = ativa ? (crescente ? "↑" : "↓") : "↕";
       }
-      contagem.textContent = visiveis.length === porNome.length ? porNome.length + " docentes"
-        : visiveis.length ? visiveis.length + " de " + porNome.length + " docentes" : "Nenhum docente encontrado.";
+      const linhas = document.createDocumentFragment();
+      for (const docente of visiveis) {
+        const linha = el("tr");
+        for (const th of cabecalhos) linha.append(celula(docente, th.dataset.coluna));
+        linhas.append(linha);
+      }
+      lista.replaceChildren(linhas);
+      const quantidade = visiveis.length === grupo.length ? grupo.length + " docentes"
+        : visiveis.length ? visiveis.length + " de " + grupo.length + " docentes" : "Nenhum docente encontrado.";
+      contagem.textContent = [quantidade, dataDosAlertas()].filter(Boolean).join(" · ");
     }
     buscar.addEventListener("input", filtrar);
     categoria.addEventListener("change", filtrar);
+    filtroAlertas.addEventListener("change", filtrar);
     filtrar();
     const anterior = {"#docentesTable": "#lista-publica-titulo", "#docenteMetrics": "#consulta-agregada"};
     function abrirAncoraAnterior() {
@@ -192,13 +279,18 @@
     selecionarAno(anoInicial);
   }
 
+  function tituloTipoAlerta(tipo) {
+    const nomes = {"tempo medio ME alto":"Tempo médio de mestrado alto", "tempo medio DO alto":"Tempo médio de doutorado alto", "tempo medio DD alto":"Tempo médio de doutorado direto alto", "evasao alta":"Evasão alta", "poucas publicacoes":"Poucas publicações"};
+    const chave = tipo.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return nomes[chave] || tipo.charAt(0).toUpperCase() + tipo.slice(1);
+  }
+
   function alertas() {
     const dadosAlertas = resumo.alertas;
     const tipos = Object.entries(dadosAlertas.tipos);
     const contar = k => soma(tipos.map(([, v]) => v[k] || 0));
-    painel.append(el("h2", "Alertas por critério"), el("p", resumo.periodo + " · Resumo do relatório de acompanhamento."));
+    painel.append(el("h2", "Alertas por critério"), el("p", ["Período do Janus " + resumo.periodo, dataDosAlertas()].filter(Boolean).join(" · ")));
     cartoes(painel, [["Alertas no total", contar("red") + contar("yellow")], ["Docentes com alertas", dadosAlertas.docentes], ["Alertas críticos", contar("red")], ["Alertas de atenção", contar("yellow")]]);
-    const nomes = {"tempo medio ME alto":"Tempo médio de mestrado alto", "tempo medio DO alto":"Tempo médio de doutorado alto", "tempo medio DD alto":"Tempo médio de doutorado direto alto", "evasao alta":"Evasão alta", "poucas publicacoes":"Poucas publicações"};
     const filtros = el("div", null, "alerts-filters");
     const label = el("label", "Gravidade ");
     const select = el("select");
@@ -208,9 +300,8 @@
     label.append(select);
     const tipo = el("select");
     tipo.add(new Option("Todos", ""));
-    const tituloTipo = k => nomes[k] || k[0].toUpperCase() + k.slice(1);
-    tipos.map(([k]) => k).sort((a,b) => tituloTipo(a).localeCompare(tituloTipo(b), "pt-BR"))
-      .forEach(k => tipo.add(new Option(tituloTipo(k), k)));
+    tipos.map(([k]) => k).sort((a,b) => tituloTipoAlerta(a).localeCompare(tituloTipoAlerta(b), "pt-BR"))
+      .forEach(k => tipo.add(new Option(tituloTipoAlerta(k), k)));
     const criterio = el("label", "Tipo de alerta ");
     criterio.append(tipo);
     const limpar = el("button", "Limpar filtros", "button quiet");
@@ -220,7 +311,7 @@
     painel.append(filtros, resultado);
     function filtrar() {
       const niveis = select.value ? [select.value] : ["red", "yellow"];
-      const linhas = tipos.filter(([k]) => !tipo.value || tipo.value === k).map(([k, v]) => [tituloTipo(k), ...niveis.map(n => v[n] || 0)])
+      const linhas = tipos.filter(([k]) => !tipo.value || tipo.value === k).map(([k, v]) => [tituloTipoAlerta(k), ...niveis.map(n => v[n] || 0)])
         .filter(r => soma(r.slice(1)) > 0).sort((a, b) => soma(b.slice(1)) - soma(a.slice(1)) || a[0].localeCompare(b[0], "pt-BR"));
       resultado.replaceChildren();
       tabela(resultado, "Ocorrências no programa", ["Critério", ...niveis.map(n => n === "red" ? "Críticos" : "Atenção")], linhas);

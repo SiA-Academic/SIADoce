@@ -2,8 +2,7 @@
   const THEME_KEY = "controle-docentes-theme";
   const DEFAULT_VERIFICATION_YEAR = 2025;
   const MIN_ALUNOS_EVASAO = 3;
-  const SCRIPT_URL = document.currentScript && document.currentScript.src ? document.currentScript.src : "";
-  const ROOT_URL = SCRIPT_URL ? new URL("../", SCRIPT_URL) : new URL("./", window.location.href);
+  let ROOT_URL;
 
   const ALERT_RULES = {
     publicacoes_4_anos_min: 2,
@@ -181,14 +180,21 @@
       ]
     }
   };
-  window.CONTROLE_DEFAULT_RESUMO_SCORE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_RESUMO_SCORE_CONFIG));
-
   let seedRaw = {};
   let state = {};
   let selectedDocenteId = "";
   let docenteSortKey = "";
   let docenteSortDirection = "desc";
   const el = {};
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = indicadoresPorDocente;
+    return;
+  }
+
+  const scriptUrl = document.currentScript && document.currentScript.src;
+  ROOT_URL = scriptUrl ? new URL("../", scriptUrl) : new URL("./", window.location.href);
+  window.CONTROLE_DEFAULT_RESUMO_SCORE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_RESUMO_SCORE_CONFIG));
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
@@ -209,6 +215,35 @@
 
   function readSeed() {
     return window.SIADOCE_DADOS || {};
+  }
+
+  // A montagem da página pública usa os mesmos indicadores da tabela institucional.
+  function indicadoresPorDocente(dados) {
+    seedRaw = dados;
+    state = normalizeState(dados);
+    const semLattes = new Set((dados.lattes_ausentes?.docentes || []).map(item => item.docente_id));
+    return Object.fromEntries(analysisDocentes().map(docente => {
+      const resumo = docenteResumo(docente);
+      const janus = docente.janus;
+      return [docente.id, {
+        area: docente.area,
+        ativos: resumo.ativo,
+        titulados: resumo.titulado,
+        desligados: resumo.desligado,
+        evasao: resumo.evasao.value,
+        evasao_motivo: resumo.evasao.value === null ? resumo.evasao.label : "",
+        tempo_medio: {
+          ME: optionalNumber(janus.tempo_medio_mestrado),
+          DO: optionalNumber(janus.tempo_medio_doutorado),
+          DD: optionalNumber(janus.tempo_medio_doutorado_direto)
+        },
+        publicacoes: semLattes.has(docente.id) ? null : publicacaoAlertTotal(docente),
+        disciplinas: disciplineTotal(docente),
+        alertas: docenteAlertas(docente).map(({ text, level, detail }) => ({
+          tipo: text, gravidade: level, motivo: detail
+        }))
+      }];
+    }));
   }
 
   function normalizeState(data) {

@@ -8,7 +8,7 @@ Em [Explorar publicações do OpenAlex](producao/openalex/index.html), consulte 
 
 Para [analisar um pesquisador por nome](producao/openalex/criterios/index.html#pesquisador), digite o nome completo. Se aparecer **Você quis dizer?**, clique na grafia desejada para repetir a busca. Escolha o perfil pela instituição ou pelo ORCID. A consulta busca as obras diretamente no OpenAlex e aplica os critérios de publicação selecionados. Os critérios de orientação ficam disponíveis para os perfis vinculados ao cadastro local do programa.
 
-A [página inicial](index.html) também dá acesso às fichas bibliográficas dos docentes, às contagens de alertas e aos indicadores de titulação do programa.
+Na [lista de docentes](docentes/index.html#lista-publica-titulo), consulte os orientandos ativos, as titulações, os desligamentos, a evasão, os tempos médios, as publicações, as disciplinas e os alertas de cada professor. Clique no cabeçalho de uma coluna para ordenar a tabela ou no nome do docente para abrir sua ficha bibliográfica.
 
 ## Hospedagem
 

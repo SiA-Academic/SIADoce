@@ -56,19 +56,35 @@
 <h1>Acompanhamento docente</h1>
 <div class="docente-period-highlight"><span>Período de referência (Janus)</span>
 <strong id="janusPeriodoResumo"></strong></div>
-<p class="lead"><span class="somente-institucional">Dados consolidados do Janus e do Currículo Lattes, com indicadores e alertas de acompanhamento.</span><span class="somente-publico">Consulte o credenciamento, o perfil bibliográfico de cada docente e o número de alunos ativos por modalidade.</span></p></div>
+<p class="lead">Dados consolidados do Janus e do Currículo Lattes, com indicadores e alertas de acompanhamento.</p></div>
 <div class="global-actions"><a class="button quiet" href="../producao/index.html">Análise das publicações</a>
 <button class="button primary somente-institucional" id="exportDocentesPdf" type="button">Exportar docentes.pdf</button></div></section>
 <section class="production-page somente-publico" aria-labelledby="lista-publica-titulo">
 <div class="production-card">
-<div class="production-toolbar">
+<div class="production-toolbar faculty-toolbar">
 <div><h2 id="lista-publica-titulo">Lista de docentes</h2><p id="lista-publica-contagem" role="status"></p></div>
 <div class="production-filters">
 <label>Credenciamento<select id="lista-publica-categoria"><option value="">Todos</option></select></label>
+<label>Alertas<select id="lista-publica-alertas"><option value="">Todos</option><option value="red">Com alerta crítico</option><option value="yellow">Com alerta de atenção</option><option value="nenhum">Sem alertas</option></select></label>
 <label>Buscar docente<input autocomplete="off" id="lista-publica-busca" placeholder="Nome do docente" type="search"/></label>
 </div></div>
-<div class="production-table-scroll" role="region" tabindex="0" aria-label="Docentes e currículos">
-<table class="data-table faculty-directory"><thead><tr><th scope="col">Docente</th><th scope="col">Credenciamento</th><th scope="col">Currículo Lattes</th></tr></thead>
+<p class="production-reading-note">Clique em um cabeçalho para ordenar ou abra a quantidade de alertas para consultar os motivos. ME = mestrado, DO = doutorado e DD = doutorado direto.</p>
+<div class="production-table-scroll" role="region" tabindex="0" aria-labelledby="lista-publica-titulo">
+<table class="data-table faculty-directory"><thead><tr>
+<th scope="col" data-coluna="nome">Docente</th>
+<th scope="col" data-coluna="alertas">Alertas</th>
+<th scope="col" data-coluna="area">Área</th>
+<th scope="col" data-coluna="credenciamento">Credenciamento</th>
+<th scope="col" data-coluna="ativos">Ativos</th>
+<th scope="col" data-coluna="titulados">Titulados</th>
+<th scope="col" data-coluna="desligados">Desligados</th>
+<th scope="col" data-coluna="evasao">Evasão</th>
+<th scope="col" data-coluna="tempo_ME">Tempo médio ME (meses)</th>
+<th scope="col" data-coluna="tempo_DO">Tempo médio DO (meses)</th>
+<th scope="col" data-coluna="tempo_DD">Tempo médio DD (meses)</th>
+<th scope="col" data-coluna="publicacoes">Publicações Lattes</th>
+<th scope="col" data-coluna="disciplinas">Turmas ministradas</th>
+</tr></thead>
 <tbody id="lista-publica-docentes"></tbody></table></div>
 </div>
 <section aria-label="Indicadores do grupo acompanhado" class="consulta-agregada" id="consulta-agregada"></section>
