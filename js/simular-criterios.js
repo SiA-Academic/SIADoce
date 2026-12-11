@@ -16,24 +16,60 @@
     };
   }
 
+  function faixasDoTipo(tipo, regras) {
+    if (tipo === "indefinido") return [...regras.faixasPeriodicos, ...regras.faixasCongressos];
+    return tipo === "periodico" ? regras.faixasPeriodicos : regras.faixasCongressos;
+  }
+
+  function selecionarArtigo(obra, regras, lattes) {
+    const variantes = obra.variantes || [obra];
+    const noPeriodo = variantes.filter(a => a.ano >= regras.inicio && a.ano <= regras.fim);
+    if (!noPeriodo.length || (obra.variantes && noPeriodo.every(a => a.externo))) return null;
+    const habilitadas = obra.variantes ? [...noPeriodo, ...variantes.filter(a => !noPeriodo.includes(a))]
+      : noPeriodo.filter(a => !a.externo || regras.incluirExternos);
+    const validas = habilitadas.filter(a => !a.foraEscopo);
+    const confirmadas = validas.filter(a => !a.pendente && a.faixa);
+    const candidatas = confirmadas.length ? confirmadas : validas;
+    const selecionada = candidatas.find(a => {
+      const faixas = faixasDoTipo(a.tipo, regras);
+      return faixas.length && (!a.faixa || faixas.includes(a.faixa));
+    });
+    const r = selecionada || candidatas[0] || habilitadas[0] || noPeriodo[0];
+    let motivoExclusao;
+    if (variantes.some(a => a.retratada)) motivoExclusao = "Retratação registrada para esta obra.";
+    else if (!habilitadas.length) motivoExclusao = "Complementos externos desativados.";
+    else if (!validas.length) motivoExclusao = r.motivo || "Modalidade fora dos critérios de contagem.";
+    else if (!selecionada) motivoExclusao = faixasDoTipo(r.tipo, regras).length
+      ? "Estrato fora da seleção." : "Nenhum estrato selecionado para este tipo de publicação.";
+    const item = {...r, fonte: r.fonte || lattes, motivoExclusao};
+    if (obra.variantes) {
+      if (!noPeriodo.includes(r)) item.ano = noPeriodo[0].ano;
+      item.origens = obra.origens;
+      item.doi = obra.doi;
+      item.fontesPorOrigem = obra.fontesPorOrigem;
+      item.urlsPorOrigem = obra.urlsPorOrigem;
+      item.origemClassificacao = r.origem;
+      item.anosNasFontes = [...new Set(variantes.map(a => a.ano))].sort();
+    }
+    return item;
+  }
+
   function avaliarDocente(docente, regras, fimAnosCompletos) {
-    const artigos = [], aConferir = [];
+    const artigos = [], aConferir = [], foraDaSelecao = [];
     const lattes = docente.lattes && base ? new URL(docente.lattes, base).href : docente.lattes;
     let periodicos = 0, periodicosPendentes = 0, congressosPendentes = 0;
-    for (const registro of docente.artigos) {
-      if (registro.ano < regras.inicio || registro.ano > regras.fim ||
-          (registro.externo && !regras.incluirExternos)) continue;
-      const periodico = registro.tipo === "periodico";
-      const indefinido = registro.tipo === "indefinido";
-      const faixas = indefinido ? [...regras.faixasPeriodicos, ...regras.faixasCongressos]
-        : periodico ? regras.faixasPeriodicos : regras.faixasCongressos;
-      if (!faixas.length || (registro.faixa && !faixas.includes(registro.faixa))) continue;
-      const item = { ...registro, fonte: registro.fonte || lattes };
-      if (registro.pendente) {
+    for (const obra of docente.artigos) {
+      const item = selecionarArtigo(obra, regras, lattes);
+      if (!item) continue;
+      const periodico = item.tipo === "periodico";
+      const indefinido = item.tipo === "indefinido";
+      if (item.motivoExclusao) {
+        foraDaSelecao.push(item);
+      } else if (item.pendente) {
         aConferir.push(item);
         if (periodico || indefinido) periodicosPendentes++;
         if (!periodico) congressosPendentes++;
-      } else if (registro.faixa) {
+      } else if (item.faixa) {
         artigos.push(item);
         if (periodico) periodicos++;
       }
@@ -56,11 +92,15 @@
     const cobrePeriodo = Object.hasOwn(docente, "ultimoAnoCompleto")
       ? anoLimite != null && anoLimite >= (fimFechado >= regras.inicio ? fimFechado : regras.inicio)
       : Boolean(docente.dataCV && docente.dataCV >= dataMinima);
-    const coberturaParcial = docente.fonte === "OpenAlex"
-      ? Boolean(docente.notaCobertura || !docente.coletado || regras.fim > fimAnosCompletos)
-      : semAno || !cobrePeriodo;
-    const avisoCobertura = docente.fonte === "OpenAlex"
-      ? "Cobertura parcial do OpenAlex no período selecionado." : "Cobertura parcial do Lattes no período selecionado.";
+    const parcialLattes = semAno || !cobrePeriodo;
+    const parcialOpenAlex = Boolean(docente.notaCobertura || !docente.coletado || regras.fim > fimAnosCompletos);
+    const combinada = docente.fonte === "Lattes + OpenAlex";
+    const coberturaParcial = combinada ? parcialLattes || parcialOpenAlex
+      : docente.fonte === "OpenAlex" ? parcialOpenAlex : parcialLattes;
+    const fontesParciais = combinada
+      ? [parcialLattes && "do Lattes", parcialOpenAlex && "do OpenAlex"].filter(Boolean).join(" e ")
+      : docente.fonte === "OpenAlex" ? "do OpenAlex" : "do Lattes";
+    const avisoCobertura = "Cobertura parcial " + fontesParciais + " no período selecionado.";
 
     function testarArtigos(nome, confirmados, pendentesDoTipo, minimo, habilitado) {
       if (confirmados >= minimo) return;
@@ -100,7 +140,7 @@
     }
     return { id: docente.id, nome: docente.nome, categoria: docente.categoria, grupoAnalise: docente.grupoAnalise, situacao,
       periodicos, congressos, total, pendentes, atualizar: artigos.some(a => a.externo),
-      motivos, artigos, aConferir, janus, dataCV: docente.dataCV, lattes,
+      motivos, artigos, aConferir, foraDaSelecao, janus, dataCV: docente.dataCV, lattes,
       perfilOpenAlex: docente.perfilOpenAlex, notaCobertura: docente.notaCobertura };
   }
 

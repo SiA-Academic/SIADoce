@@ -1,8 +1,8 @@
 ---
 title: Eventos e anais de congressos
 fonte: CVS_LATTES
-atualizado_em: '2026-11-11T03:40:41Z'
-periodo_analise: 01/01/2022 a 20/10/2026
+atualizado_em: '2026-12-11T15:49:43Z'
+periodo_analise: 01/01/2022 a 11/12/2026
 desde_ano: 2022
 ate_ano: 2026
 tipo: anais_congressos
@@ -495,6 +495,14 @@ publicacoes_por_docente:
   nome: Cláudio Leonardo Lucchesi
   lattes_atualizado_em: '2026-05-20'
   lattes_url: https://lattes.cnpq.br/2497294331547686
+  publicacoes: []
+- docente_id: doc-064
+  total: 0
+  total_periodicos: 0
+  total_anais_congressos: 0
+  nome: Cristiane Maria Sato
+  lattes_atualizado_em: null
+  lattes_url: null
   publicacoes: []
 - docente_id: doc-032
   total: 1
@@ -3475,6 +3483,14 @@ publicacoes_por_docente:
       Key Encapsulation Mechanims. In: Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais, 2022,
       Brasil. Anais do XXII Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais (SBSeg 2022), 2022.
       p. 378-381.'
+- docente_id: doc-063
+  total: 0
+  total_periodicos: 0
+  total_anais_congressos: 0
+  nome: Thales Areco Bandiera Paiva
+  lattes_atualizado_em: null
+  lattes_url: null
+  publicacoes: []
 - docente_id: doc-041
   total: 0
   total_periodicos: 0

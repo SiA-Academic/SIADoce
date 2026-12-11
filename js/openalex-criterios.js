@@ -25,11 +25,15 @@
     const c = obra.classificacao;
     if (!Number.isInteger(obra.ano) || obra.ano > anoColeta || obra.ano < 1000) continue;
     inicio = Math.min(inicio, obra.ano);
-    if (!c || c.status === "fora_escopo") continue;
+    if (!c) continue;
+    const foraEscopo = c.status === "fora_escopo";
+    if (foraEscopo && !["article", "conference-paper", "review", "software-paper", "data-paper"].includes(obra.tipo)) continue;
     const registro = {
       titulo: obra.titulo, ano: obra.ano, tipo: c.tipo || "indefinido", faixa: c.faixa,
       veiculo: obra.veiculo, fonte: c.fonte || (/^W\d+$/.test(obra.id) ? "https://openalex.org/" + obra.id : null),
-      motivo: c.motivo, pendente: c.status !== "confirmado"
+      doi: obra.doi, urlObra: obra.url, veiculoId: obra.veiculo_id,
+      issn: [...new Set([...(obra.issn || []), obra.issn_l].filter(Boolean))], retratada: Boolean(obra.retratada),
+      motivo: c.motivo, foraEscopo, pendente: !foraEscopo && c.status !== "confirmado"
     };
     for (const id of obra.docentes) pessoas.get(id)?.artigos.push(registro);
   }

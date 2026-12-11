@@ -2,8 +2,13 @@
   "use strict";
 
   const openAlex = document.body.dataset.fonte === "OpenAlex";
-  const programa = openAlex ? window.SIADOCE_SIMULADOR_OPENALEX
-    : window.SIADOCE_DADOS?.simulador || window.SIADOCE_PUBLICACOES;
+  const combinada = document.body.dataset.fonte === "Combinada";
+  const bases = {
+    OpenAlex: window.SIADOCE_SIMULADOR_OPENALEX,
+    Combinada: window.SIADOCE_SIMULADOR_UNIFICADO,
+    Lattes: window.SIADOCE_DADOS?.simulador || window.SIADOCE_PUBLICACOES,
+  };
+  const programa = bases[document.body.dataset.fonte || "Lattes"];
   if (!Array.isArray(programa?.docentes)) {
     document.getElementById("sim-sem-base").hidden = false;
     return;
@@ -21,6 +26,10 @@
   const search = document.getElementById("sim-busca");
   const category = document.getElementById("sim-categoria");
   const status = document.getElementById("sim-situacao");
+  const curriculoIndisponivel = "Currículo Lattes indisponível";
+  const semLattes = openAlex || combinada ? [] : (programa.docentesSemLattes || [])
+    .map(person => ({ ...person, situacao: "sem_lattes" }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   const balance = document.getElementById("sim-balanco");
   const error = document.getElementById("sim-erro");
   const count = document.getElementById("sim-exibidos");
@@ -86,19 +95,65 @@
     return rules;
   }
 
-  function publications(title, records, pending) {
+  function fontesDoArtigo(record, container) {
+    const porUrl = new Map();
+    function urlValida(fonte) {
+      if (!fonte) return null;
+      try {
+        const url = new URL(fonte, rootUrl);
+        return ["http:", "https:", "file:"].includes(url.protocol) ? url.href : null;
+      } catch { return null; }
+    }
+    for (const origem of record.origens || []) {
+      const candidatas = record.urlsPorOrigem?.[origem] || [record.fontesPorOrigem?.[origem]];
+      const urls = [...new Set(candidatas.map(urlValida).filter(Boolean))];
+      if (!urls.length) {
+        if (container.textContent) container.append(" · ");
+        container.append(origem);
+        continue;
+      }
+      urls.forEach((url, indice) => {
+        if (!porUrl.has(url)) porUrl.set(url, []);
+        porUrl.get(url).push(urls.length === 1 ? origem : origem + " (" + (indice + 1) + ")");
+      });
+    }
+    const fonte = urlValida(record.fonte);
+    if (fonte && !porUrl.has(fonte)) porUrl.set(fonte, [record.externo ? "Fonte editorial" : "Consultar fonte"]);
+    for (const [url, rotulos] of porUrl) {
+      if (container.textContent) container.append(" · ");
+      container.append(link(rotulos.join(" e "), url));
+    }
+  }
+
+  function publications(title, records, showReason) {
     const section = element("details", null, "sim-pubs");
+    if (records == null) {
+      section.append(element("summary", title + " (sem dados)"),
+        element("p", "Esta análise precisa do currículo Lattes para identificar os artigos do período.", "sim-note"));
+      return section;
+    }
     section.append(element("summary", title + " (" + records.length + ")"));
+    if (!records.length) {
+      section.append(element("p", "Nenhum artigo fora da seleção neste período.", "sim-note"));
+      return section;
+    }
     const items = element("ul");
     for (const record of records) {
       const item = element("li");
       item.append(element("strong", record.titulo));
-      const kind = record.tipo === "indefinido" ? "Tipo a conferir" : record.tipo === "periodico" ? "Periódico" : "Congresso";
-      const meta = [record.ano, kind, record.faixa, record.veiculo].filter(Boolean).join(" · ");
+      const kind = {periodico: "Periódico", congresso: "Congresso", anais_congressos: "Congresso"}[record.tipo] || "Tipo a conferir";
+      const faixa = record.faixa && record.origemClassificacao
+        ? record.faixa + " (" + record.origemClassificacao + ")" : record.faixa;
+      const ano = record.anosNasFontes?.length > 1 ? record.anosNasFontes.join(" e ") + " (anos nas fontes)" : record.ano;
+      const meta = [ano, kind, faixa, record.veiculo].filter(Boolean).join(" · ");
       const source = element("span", meta, "sim-sources");
-      if (record.fonte) source.append(" · ", link(record.externo ? "Fonte editorial" : "Consultar fonte", record.fonte));
-      if (pending && record.motivo) item.append(element("span", record.motivo, "sim-sources"));
+      fontesDoArtigo(record, source);
       item.append(source);
+      if (showReason) {
+        for (const motivo of new Set([record.motivoExclusao, record.motivo].filter(Boolean))) {
+          item.append(element("span", motivo, "sim-sources"));
+        }
+      }
       items.append(item);
     }
     section.append(items);
@@ -111,34 +166,58 @@
     if (person.dataCV) intro.append((intro.textContent ? " · " : "") + "Lattes de " + shortDate(person.dataCV));
     if (person.lattes) intro.append(intro.textContent ? " · " : "", link("Abrir Lattes", new URL(person.lattes, rootUrl).href));
     if (person.perfilOpenAlex) intro.append(intro.textContent ? " · " : "", link("Perfil no OpenAlex", person.perfilOpenAlex));
-    if (!individual() || data.docenteDoPrograma) {
-      const consulta = new URL(openAlex ? "producao/openalex/index.html" : "producao/index.html", rootUrl);
-      consulta.searchParams.set("docente", person.id);
-      intro.append(intro.textContent ? " · " : "", link(openAlex ? "Explorar obras deste docente" : "Histórico por ano", consulta.href));
+    if (person.situacao !== "sem_lattes" && (!individual() || data.docenteDoPrograma)) {
+      const consultas = [];
+      if (!openAlex) consultas.push(["Histórico por ano no Lattes", "producao/index.html"]);
+      if (openAlex || combinada) consultas.push(["Explorar obras no OpenAlex", "producao/openalex/index.html"]);
+      for (const [rotulo, caminho] of consultas) {
+        const consulta = new URL(caminho, rootUrl);
+        consulta.searchParams.set("docente", person.id);
+        intro.append(intro.textContent ? " · " : "", link(rotulo, consulta.href));
+      }
     }
     if (intro.textContent) detail.append(intro);
     if (person.notaCobertura) detail.append(element("p", person.notaCobertura, "sim-note"));
-    if (person.motivos.length) {
+    if (person.motivos?.length) {
       const why = element("ul");
       for (const reason of person.motivos) why.append(element("li", reason));
       detail.append(why);
     }
-    detail.append(element("p", [
-      numberLabel(person.periodicos, "artigo em periódico", "artigos em periódicos"),
-      numberLabel(person.congressos, "em congresso", "em congressos"),
-      numberLabel(person.pendentes, "pendência", "pendências")
-    ].join(" · ")));
-    if (person.artigos.length) detail.append(publications("Artigos confirmados", person.artigos, false));
-    if (person.aConferir.length) detail.append(publications("Publicações a conferir", person.aConferir, true));
-    if (semJanus()) return detail;
+    if (person.situacao === "sem_lattes") {
+      detail.append(publications("Artigos fora da seleção", null, true));
+    } else {
+      detail.append(element("p", [
+        numberLabel(person.periodicos, "artigo em periódico", "artigos em periódicos"),
+        numberLabel(person.congressos, "em congresso", "em congressos"),
+        numberLabel(person.pendentes, "pendência", "pendências")
+      ].join(" · ")));
+      if (person.artigos.length) detail.append(publications("Artigos confirmados", person.artigos, false));
+      if (person.aConferir.length) detail.append(publications("Publicações a conferir", person.aConferir, true));
+      detail.append(publications("Artigos fora da seleção", person.foraDaSelecao || [], true));
+    }
+    if (semJanus() || !person.janus) return detail;
     const j = person.janus;
     const dataJanus = [
       "Titulações " + (j.titulados ?? "—"), "Desligamentos " + (j.desligados ?? "—"),
-      "Orientandos ativos " + (j.ativos ?? "—"), "Encerradas " + (j.encerrados ?? "—"),
-      rotuloEvasao(j)
+      "Orientandos ativos " + (j.ativos ?? "—")
     ];
+    if (person.situacao !== "sem_lattes") dataJanus.push("Encerradas " + (j.encerrados ?? "—"), rotuloEvasao(j));
     detail.append(element("p", dataJanus.join(" · "), "sim-note"));
     return detail;
+  }
+
+  function personMetrics(person) {
+    const metrics = element("span", null, "sim-pubcount");
+    metrics.append(element("strong", numberLabel(person.total, "artigo", "artigos")));
+    if (person.pendentes) metrics.append(element("span", numberLabel(person.pendentes, "pendência", "pendências")));
+    if (appliedRules.minPeriodicos) metrics.append(element("span", "Periódicos " + person.periodicos));
+    if (appliedRules.minCongressos) metrics.append(element("span", "Congressos " + person.congressos));
+    const j = person.janus;
+    if (appliedRules.maxEvasao != null) metrics.append(element("span", rotuloEvasao(j)));
+    if (appliedRules.minTitulados) metrics.append(element("span", "Titulações " + (j.titulados ?? "—")));
+    if (appliedRules.minAtivos) metrics.append(element("span", "Ativos " + (j.ativos ?? "—")));
+    if (appliedRules.minEncerrados) metrics.append(element("span", "Encerradas " + (j.encerrados ?? "—")));
+    return metrics;
   }
 
   function personRow(person) {
@@ -156,20 +235,10 @@
     if (person.grupoAnalise === "plenos" && person.categoria === "vencido_com_orientando") {
       name.append(element("small", "Credenciamento vencido", "quadrienio-credenciamento-vencido"));
     }
-    name.append(element("small", situationNames[person.situacao], "sim-status"));
-    const metrics = element("span", null, "sim-pubcount");
-    metrics.append(element("strong", numberLabel(person.total, "artigo", "artigos")));
-    if (person.pendentes) metrics.append(element("span", numberLabel(person.pendentes, "pendência", "pendências")));
-    if (appliedRules.minPeriodicos) metrics.append(element("span", "Periódicos " + person.periodicos));
-    if (appliedRules.minCongressos) metrics.append(element("span", "Congressos " + person.congressos));
-    const j = person.janus;
-    if (appliedRules.maxEvasao != null) {
-      metrics.append(element("span", rotuloEvasao(j)));
-    }
-    if (appliedRules.minTitulados) metrics.append(element("span", "Titulações " + (j.titulados ?? "—")));
-    if (appliedRules.minAtivos) metrics.append(element("span", "Ativos " + (j.ativos ?? "—")));
-    if (appliedRules.minEncerrados) metrics.append(element("span", "Encerradas " + (j.encerrados ?? "—")));
-    summary.append(name, metrics);
+    const semCurriculo = person.situacao === "sem_lattes";
+    name.append(element("small", semCurriculo ? curriculoIndisponivel : situationNames[person.situacao], "sim-status"));
+    summary.append(name);
+    if (!semCurriculo) summary.append(personMetrics(person));
     row.append(summary);
     row.addEventListener("toggle", () => {
       if (row.open && row.childElementCount === 1) row.append(personDetails(person));
@@ -185,15 +254,22 @@
       return;
     }
     const terms = normalized(search.value).split(/\s+/).filter(Boolean);
-    const visible = faculty.filter(person => {
+    const docentes = faculty.concat(semLattes);
+    const visible = docentes.filter(person => {
       const name = normalized(person.nome);
       return (!category.value || person.categoria === category.value || category.value === "grupo:" + person.grupoAnalise) &&
         (!status.value || person.situacao === status.value) && terms.every(term => name.includes(term));
     });
     list.replaceChildren(...visible.map(personRow));
-    count.textContent = visible.length === faculty.length
-      ? (openAlex ? numberLabel(faculty.length, "docente", "docentes") : numberLabel(faculty.length, "docente com Lattes", "docentes com Lattes"))
-      : visible.length + " de " + faculty.length + " docentes";
+    if (visible.length !== docentes.length) {
+      count.textContent = visible.length + " de " + docentes.length + " docentes";
+    } else if (semLattes.length) {
+      count.textContent = numberLabel(docentes.length, "docente", "docentes") + " · " +
+        faculty.length + " com Lattes · " + semLattes.length + " sem Lattes";
+    } else {
+      count.textContent = openAlex || combinada ? numberLabel(faculty.length, "docente", "docentes")
+        : numberLabel(faculty.length, "docente com Lattes", "docentes com Lattes");
+    }
     if (!visible.length) list.append(element("p", "Nenhum docente corresponde aos filtros.", "sim-empty"));
   }
 
@@ -258,7 +334,7 @@
   }
   carregarAnos();
   document.getElementById("sim-periodo-janus").textContent = data.periodoJanus;
-  const available = [...new Set(data.docentes.map(person => person.categoria))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const available = [...new Set(data.docentes.concat(semLattes).map(person => person.categoria))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const janusOptions = element("optgroup");
   janusOptions.label = "Credenciamento Janus";
   for (const key of available) janusOptions.append(new Option(categories[key] || key, key));
@@ -266,6 +342,7 @@
   groupOptions.label = "Grupo da análise";
   for (const cohort of data.gruposCredenciamento) groupOptions.append(new Option(cohort.nome, "grupo:" + cohort.id));
   category.append(janusOptions, groupOptions);
+  if (semLattes.length) status.append(new Option(curriculoIndisponivel, "sem_lattes"));
 
   writeRules(defaults);
   form.querySelector(".sim-advanced").open = true;

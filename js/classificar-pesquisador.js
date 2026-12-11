@@ -43,7 +43,8 @@
     const ano = porIdentificador?.[1] ?? registro.ano;
     const veiculo = porIdentificador?.[2] ?? registro.veiculo ?? "";
     const verificada = porIdentificador || verificadas.get(literal(titulo, ano, veiculo));
-    if (verificada?.[5] === "noticia") return null;
+    if (verificada?.[5] === "noticia") return {...registro, foraEscopo: true, pendente: false,
+      motivo: "Notícia identificada na fonte editorial; fora da contagem de artigos completos."};
     const pendente = motivo => ({...registro, motivo});
     const chave = normalizar(veiculo);
     const semQualificador = normalizar(semSuporte(veiculo));
@@ -91,12 +92,18 @@
 
   window.SIADOCE_CLASSIFICAR_OBRA = obra => {
     const fonte = obra?.primary_location?.source || {};
-    if (!obra || obra.is_retracted || !tipos.has(obra.type) || fonte.type === "repository") return null;
+    if (!obra || !tipos.has(obra.type)) return null;
     const titulo = obra.display_name || "", ano = obra.publication_year;
     const doi = String(obra.doi || "").toLowerCase().replace(/^https:\/\/doi\.org\//, "");
     const wid = String(obra.id || "").match(/^(?:https:\/\/openalex\.org\/)?(W[1-9]\d*)$/)?.[1];
     const registro = {titulo, ano, tipo: "indefinido", faixa: null, veiculo: fonte.display_name || null,
       fonte: wid ? "https://openalex.org/" + wid : null, motivo: "", pendente: true};
+    function foraDaContagem(motivo, dados = registro) {
+      if (obra.type === "book-chapter") return null;
+      return {...dados, foraEscopo: true, pendente: false, motivo};
+    }
+    if (obra.is_retracted) return foraDaContagem("Obra sinalizada como retratada pelo OpenAlex.");
+    if (fonte.type === "repository") return foraDaContagem("Registro de repositório, sem versão editorial identificada nesta obra.");
     if (!titulo || !Number.isInteger(ano) || ano < 1900 || ano > 2200) {
       return {...registro, motivo: "Título ou ano insuficiente para conferir o registro."};
     }
@@ -110,8 +117,9 @@
       const correspondencias = candidatos.filter(r => r[3].some(id => autores.has(id)));
       if (correspondencias.length === 1) {
         const [, , , , faixa, status, motivo, evidencia] = correspondencias[0];
-        return status === "fora_escopo" ? null : {...registro, tipo: "congresso", faixa,
-          pendente: status !== "confirmado", motivo, fonte: evidencia || registro.fonte};
+        const artigo = {...registro, tipo: "congresso", faixa, pendente: status !== "confirmado",
+          motivo, fonte: evidencia || registro.fonte};
+        return status === "fora_escopo" ? foraDaContagem(motivo, artigo) : artigo;
       }
     }
     if (obra.type === "conference-paper" || fonte.type === "conference") {
